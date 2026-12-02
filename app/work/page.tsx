@@ -1,27 +1,22 @@
-import Link from "next/link";
-import PageWrapper from "@/components/PageWrapper";
-import { caseStudies } from "@/lib/case-studies";
-import WorkListItem from "@/components/WorkListItem";
+import type { Metadata } from "next";
+import { Barcode, Receipt, Rule } from "@/components/Receipt";
+import WorkIndex from "@/components/WorkIndex";
+import { workItems } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Work" };
 
 export default function Work() {
+  const rows = workItems();
   return (
-    <PageWrapper>
-      <section className="space-y-4">
-        <h1 className="text-2xl font-medium text-foreground">Work</h1>
-        <p className="text-muted-foreground leading-relaxed">
-          A limited selection of the work i've created over the past few years.
-        </p>
-      </section>
-
-      <div className="my-10" />
-
-      <ul className="space-y-2">
-        {caseStudies.map((study) => (
-          <li key={study.slug}>
-            <WorkListItem href={`/work/${study.slug}`} title={study.title} year={study.year} />
-          </li>
-        ))}
-      </ul>
-    </PageWrapper>
+    <Receipt>
+      <Rule variant="stars" />
+      <p className="eyebrow center">Index — {String(rows.length).padStart(2, "0")} items</p>
+      <h1 className="display center">Work</h1>
+      <p className="center muted">A limited selection of work from the past few years.</p>
+      <Rule />
+      <WorkIndex rows={rows} showType />
+      <Rule variant="double" />
+      <Barcode value="JMB-WORK-INDEX" />
+    </Receipt>
   );
 }

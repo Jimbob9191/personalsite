@@ -1,29 +1,35 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Retune } from "retune";
-import Nav from "@/components/Nav";
+import { GeistPixelSquare } from "geist/font/pixel";
+import Header from "@/components/Header";
+import StatusBar from "@/components/StatusBar";
+import { profile } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "UX/UI Designer portfolio",
+  title: { default: profile.name, template: `%s — ${profile.name}` },
+  description: `${profile.role}. Currently at ${profile.current.name}.`,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Runs before paint so the saved theme never flashes. Dark is the default.
+const themeScript = `try{var q=new URLSearchParams(location.search).get("theme");var t=q||localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${GeistMono.variable} ${GeistPixelSquare.variable}`}
     >
-      <body className="min-h-full">
-        <Nav />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Header />
         {children}
-        <Retune />
+        <StatusBar />
       </body>
     </html>
   );

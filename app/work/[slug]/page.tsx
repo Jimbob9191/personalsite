@@ -1,52 +1,55 @@
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
-import PageWrapper from "@/components/PageWrapper";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { CaseStudyBlocks } from "@/components/CaseStudyBlock";
+import { notFound } from "next/navigation";
+import { Barcode, Item, Receipt, Rule } from "@/components/Receipt";
+import CaseStudyBlocks from "@/components/CaseStudyBlocks";
 import { caseStudies } from "@/lib/case-studies";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return caseStudies.map((s) => ({ slug: s.slug }));
 }
 
-export default async function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((s) => s.slug === slug);
+  return study ? { title: study.title, description: study.summary } : {};
+}
 
-  if (!study) notFound();
+export default async function CaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const index = caseStudies.findIndex((s) => s.slug === slug);
+  if (index === -1) notFound();
+
+  const study = caseStudies[index];
+  const next = caseStudies[(index + 1) % caseStudies.length];
+  const no = String(index + 1).padStart(2, "0");
 
   return (
-    <PageWrapper>
-      <Link
-        href="/work"
-        className="mb-8 inline-block text-sm text-muted-foreground"
-      >
-        ← Back to work
-      </Link>
-
-      <section className="space-y-4">
-        <div className="flex items-baseline justify-between">
-          <h1 className="text-2xl font-medium text-foreground">{study.title}</h1>
-          <span className="text-sm text-muted-foreground font-mono">{study.year}</span>
-        </div>
-        <p className="text-muted-foreground leading-relaxed">{study.summary}</p>
-        <div className="flex flex-wrap gap-2">
-          {study.tags.map((tag) => (
-            <Badge key={tag} variant="secondary">
-              {tag}
-            </Badge>
-          ))}
-        </div>
-      </section>
-
-      <Separator className="my-10" />
+    <Receipt wide>
+      <div className="crumbs">
+        <Link href="/work">← Work</Link>
+        <span className="muted">Item {no}/{String(caseStudies.length).padStart(2, "0")}</span>
+      </div>
+      <Rule variant="stars" />
+      <h1 className="display">{study.title}</h1>
+      <p className="lead">{study.summary}</p>
+      <Rule />
+      <div className="items">
+        <Item label="Year" value={study.year} />
+        <Item label="Tags" value={study.tags.join(" / ")} />
+      </div>
+      <Rule />
 
       <CaseStudyBlocks blocks={study.blocks} />
-    </PageWrapper>
+
+      <Rule variant="double" />
+      <Link href={`/work/${next.slug}`} className="next">
+        <span className="muted upper small">Next item</span>
+        <span className="next-title">{next.title} →</span>
+      </Link>
+      <Barcode value={`JMB-${no}-${study.year}`} />
+    </Receipt>
   );
 }
