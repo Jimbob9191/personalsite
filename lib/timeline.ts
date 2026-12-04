@@ -240,3 +240,21 @@ export function missingContent(): string[] {
   for (const c of Object.values(chapters)) gaps.push(`${c.id}: project images`);
   return gaps;
 }
+
+/* ───────────── Project URLs ───────────── */
+
+export type OpenProject = { slug: string; image: number };
+
+/** Reads `?project=slug&image=n` into a valid open project, or null. */
+export function parseProjectQuery(get: (key: string) => string | null | undefined): OpenProject | null {
+  const slug = get("project");
+  const project = slug ? getProject(slug) : undefined;
+  if (!project) return null;
+  const n = Number(get("image") ?? 0);
+  const image = Number.isInteger(n) && n >= 0 && n < project.images.length ? n : 0;
+  return { slug: project.slug, image };
+}
+
+export function projectHref({ slug, image }: OpenProject): string {
+  return image > 0 ? `/?project=${slug}&image=${image}` : `/?project=${slug}`;
+}

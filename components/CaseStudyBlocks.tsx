@@ -4,7 +4,7 @@ import Strip from "@/components/Strip";
 import { Item } from "@/components/Receipt";
 
 /** Splits a paragraph into text runs and "- " bullet lists. */
-function Paragraph({ text }: { text: string }) {
+export function Paragraph({ text }: { text: string }) {
   const out: React.ReactNode[] = [];
   let bullets: string[] = [];
   let lines: string[] = [];

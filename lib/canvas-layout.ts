@@ -8,11 +8,11 @@
  */
 import { chapters, getProject, timeline, type TimelineEntry } from "./timeline.ts";
 
-export const COL = 300; // column pitch, world px
-export const ROW = 270; // row pitch, world px
-export const ROWS = 5;
-export const BOX = 200; // largest tile side
-export const SEGMENT_GAP = 140; // extra space between segments
+export const COL = 225; // column pitch, world px
+export const ROW = 205; // row pitch, world px
+export const ROWS = 8;
+export const BOX = 180; // largest tile side
+export const SEGMENT_GAP = 90; // extra space between segments
 export const DETAIL_ZOOM = 2.2; // how far a "detail" tile is zoomed into its image
 
 export type Rect = { x: number; y: number; w: number; h: number };
@@ -110,8 +110,8 @@ export function buildLayout(currentYear: number, entries: TimelineEntry[] = time
     const place = (cell: number, rand: () => number, w: number, h: number): Rect => {
       const col = Math.floor(cell / ROWS);
       const row = cell % ROWS;
-      const cx = cursor + col * COL + COL / 2 + (rand() - 0.5) * 48;
-      const cy = row * ROW + ROW / 2 + (rand() - 0.5) * 40;
+      const cx = cursor + col * COL + COL / 2 + (rand() - 0.5) * 40;
+      const cy = row * ROW + ROW / 2 + (rand() - 0.5) * 32;
       return { x: Math.round(cx - w / 2), y: Math.round(cy - h / 2), w: Math.round(w), h: Math.round(h) };
     };
 
@@ -126,11 +126,18 @@ export function buildLayout(currentYear: number, entries: TimelineEntry[] = time
       // The cover keeps the first slot; everything else is shuffled.
       const items = [primary[0], ...shuffle([...primary.slice(1), ...details], rand)];
 
-      items.forEach((item, cell) => {
+      // Spread any empty slots through the block (not all in the last column) so it reads as one loose grid.
+      const cols = Math.ceil(items.length / ROWS);
+      const slots = Array.from({ length: cols * ROWS }, (_, i) => i);
+      const empty = new Set(shuffle(slots.slice(1), rand).slice(0, slots.length - items.length));
+      const cellsInUse = slots.filter((i) => !empty.has(i));
+
+      items.forEach((item, n) => {
+        const cell = cellsInUse[n];
         const img = project.images[item.imageIndex];
         const ratio = img.width / img.height;
         const size =
-          item.kind === "image" ? fit(ratio, BOX * (0.8 + rand() * 0.2)) : fit(1, BOX * (0.55 + rand() * 0.15));
+          item.kind === "image" ? fit(ratio, BOX * (0.8 + rand() * 0.2)) : fit(1, BOX * (0.62 + rand() * 0.14));
         const rect = place(cell, rand, size.w, size.h);
         const name = `${project.title}: ${img.alt}`;
         tiles.push({
@@ -147,7 +154,6 @@ export function buildLayout(currentYear: number, entries: TimelineEntry[] = time
         });
       });
 
-      const cols = Math.ceil(items.length / ROWS);
       segments.push({
         index,
         entry,
@@ -161,9 +167,10 @@ export function buildLayout(currentYear: number, entries: TimelineEntry[] = time
     } else {
       const chapter = chapters[entry.id];
       const rand = seeded(chapter.id);
-      // One column: a labelled tile in the middle row, and two blank tiles.
-      const blanks = shuffle([0, 1, 3, 4], rand).slice(0, 2);
-      const cells = [2, ...blanks];
+      // One column: a labelled tile in the middle, and three blank tiles.
+      const middle = Math.floor(ROWS / 2) - 1;
+      const others = Array.from({ length: ROWS }, (_, r) => r).filter((r) => r !== middle);
+      const cells = [middle, ...shuffle(others, rand).slice(0, 3)];
       cells.forEach((row, i) => {
         const size = fit(4 / 3, BOX * (i === 0 ? 1 : 0.7 + rand() * 0.2));
         tiles.push({

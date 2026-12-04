@@ -33,3 +33,13 @@ test("missing content is listed", () => {
   assert.ok(gaps.includes("metamask-onboarding: chapter"));
   assert.ok(gaps.every((g) => typeof g === "string"));
 });
+
+test("project query parsing rejects unknown slugs and out-of-range images", async () => {
+  const { parseProjectQuery, projectHref } = await import("./timeline.ts");
+  const q = (o: Record<string, string>) => (k: string) => o[k] ?? null;
+  assert.equal(parseProjectQuery(q({ project: "nope" })), null);
+  assert.deepEqual(parseProjectQuery(q({ project: "payment-portal", image: "3" })), { slug: "payment-portal", image: 3 });
+  assert.deepEqual(parseProjectQuery(q({ project: "payment-portal", image: "999" })), { slug: "payment-portal", image: 0 });
+  assert.equal(projectHref({ slug: "payment-portal", image: 0 }), "/?project=payment-portal");
+  assert.equal(projectHref({ slug: "payment-portal", image: 2 }), "/?project=payment-portal&image=2");
+});
