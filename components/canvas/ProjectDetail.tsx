@@ -158,6 +158,9 @@ export default function ProjectDetail({ project, image, onImage, onClose, enter,
         <Thumbs project={project} image={image} onImage={onImage} />
 
         <div className="detail-body">
+          <h2 id="detail-title" className="detail-title">
+            {project.title}
+          </h2>
           <dl className="detail-facts">
             {facts.map(([k, v]) => (
               <div key={k}>
@@ -166,9 +169,6 @@ export default function ProjectDetail({ project, image, onImage, onClose, enter,
               </div>
             ))}
           </dl>
-          <h2 id="detail-title" className="detail-title">
-            {project.title}
-          </h2>
           <div className="detail-copy">
             <p>{project.summary}</p>
             {project.intro && <p>{project.intro}</p>}
