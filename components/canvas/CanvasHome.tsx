@@ -8,7 +8,6 @@ import { select } from "d3-selection";
 import { zoom as d3Zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import { useReducedMotion } from "motion/react";
 import {
-  DETAIL_ZOOM,
   buildLayout,
   centreOn,
   fitAll,
@@ -42,15 +41,15 @@ const TileView = memo(function TileView({ tile, showImage, onOpen, onFocusTile }
   const style = { left: tile.x, top: tile.y, width: tile.w, height: tile.h };
 
   if (tile.kind === "placeholder") {
+    return <div className="tile tile-placeholder" style={style} aria-hidden />;
+  }
+
+  if (tile.kind === "card") {
     return (
-      <div className={`tile tile-placeholder${tile.label ? " has-label" : ""}`} style={style} aria-hidden={!tile.label}>
-        {tile.label && (
-          <div className="tile-chapter">
-            <span className="tile-chapter-name">{tile.label.chapter}</span>
-            <span className="tile-chapter-role">{tile.label.role}</span>
-            <span className="tile-chapter-period">{tile.label.period}</span>
-          </div>
-        )}
+      <div className="tile tile-card" style={style}>
+        <span className="tile-card-title">{tile.title}</span>
+        {tile.sub && <span className="tile-card-sub">{tile.sub}</span>}
+        <span className="tile-card-meta">{tile.meta}</span>
       </div>
     );
   }
@@ -59,7 +58,7 @@ const TileView = memo(function TileView({ tile, showImage, onOpen, onFocusTile }
   return (
     <a
       href={href}
-      className={`tile tile-${tile.kind}`}
+      className="tile tile-image"
       style={style}
       data-tile-id={tile.id}
       aria-label={tile.alt}
@@ -71,25 +70,7 @@ const TileView = memo(function TileView({ tile, showImage, onOpen, onFocusTile }
         onOpen(tile, e.currentTarget);
       }}
     >
-      {showImage && (
-        <Image
-          src={tile.src}
-          alt=""
-          fill
-          sizes={tile.kind === "detail" ? "440px" : "320px"}
-          draggable={false}
-          className="tile-img"
-          style={
-            tile.kind === "detail" && tile.focus
-              ? {
-                  transform: `scale(${DETAIL_ZOOM})`,
-                  transformOrigin: `${tile.focus.x * 100}% ${tile.focus.y * 100}%`,
-                }
-              : undefined
-          }
-        />
-      )}
-      {tile.kind === "detail" && <span className="tile-tag">Detail</span>}
+      {showImage && <Image src={tile.src} alt="" fill sizes="360px" draggable={false} className="tile-img" />}
     </a>
   );
 });
@@ -424,7 +405,7 @@ export default function CanvasHome({ initial, currentYear }: { initial: OpenProj
 
   const openTile = useCallback(
     (tile: Tile, el: HTMLElement) => {
-      if (tile.kind === "placeholder") return;
+      if (tile.kind !== "image") return;
       const next = { slug: tile.slug, image: tile.imageIndex };
       originRef.current = tile.id;
       showProject(next, el);
@@ -494,6 +475,9 @@ export default function CanvasHome({ initial, currentYear }: { initial: OpenProj
           keys pan.
         </p>
         <div ref={worldRef} className="canvas-world" style={{ width: layout.width, height: layout.height }}>
+          {layout.dividers.map((x) => (
+            <div key={x} className="canvas-divider" style={{ left: x, height: layout.height }} aria-hidden />
+          ))}
           {layout.tiles.map((tile) => (
             <TileView
               key={tile.id}

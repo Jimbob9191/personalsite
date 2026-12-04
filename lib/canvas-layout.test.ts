@@ -1,6 +1,14 @@
 import { test } from "node:test";
+import { caseStudies } from "./case-studies.ts";
+import { imagesOf } from "./timeline.ts";
 import assert from "node:assert/strict";
 import {
+  GUTTER,
+  PITCH_X,
+  PITCH_Y,
+  ROWS,
+  TILE_H,
+  TILE_W,
   buildLayout,
   centreOn,
   fitAll,
@@ -16,7 +24,7 @@ test("layout is deterministic", () => {
   assert.deepEqual(buildLayout(YEAR), buildLayout(YEAR));
 });
 
-test("segments run left to right without overlapping, years never go backwards", () => {
+test("segments run left to right with a gap, years never go backwards", () => {
   const { segments } = buildLayout(YEAR);
   for (let i = 1; i < segments.length; i++) {
     assert.ok(segments[i].x0 > segments[i - 1].x1, `segment ${i} overlaps the previous one`);
@@ -28,18 +36,65 @@ test("tile ids are unique and every tile sits inside the world", () => {
   const { tiles, width, height } = buildLayout(YEAR);
   assert.equal(new Set(tiles.map((t) => t.id)).size, tiles.length);
   for (const t of tiles) {
-    assert.ok(t.x >= -40 && t.x + t.w <= width + 40, `${t.id} is outside x`);
-    assert.ok(t.y >= -40 && t.y + t.h <= height + 40, `${t.id} is outside y`);
+    assert.ok(t.x >= 0 && t.x + t.w <= width, `${t.id} is outside x`);
+    assert.ok(t.y >= 0 && t.y + t.h <= height, `${t.id} is outside y`);
   }
 });
 
-test("every detail tile is a crop of a real image and says so in its alt text", () => {
+test("strict grid: every tile is the same 4:3 cell, snapped to the lattice", () => {
+  const { tiles, segments } = buildLayout(YEAR);
+  assert.equal(TILE_W / TILE_H, 4 / 3);
+  for (const t of tiles) {
+    assert.equal(t.w, TILE_W, `${t.id} width`);
+    assert.equal(t.h, TILE_H, `${t.id} height`);
+    assert.ok(t.row >= 0 && t.row < ROWS, `${t.id} row`);
+    assert.equal(t.y, t.row * PITCH_Y, `${t.id} is off its row`);
+    assert.equal(t.x, segments[t.segment].x0 + t.col * PITCH_X, `${t.id} is off its column`);
+  }
+});
+
+test("rows line up across the whole canvas and gutters are equal", () => {
   const { tiles } = buildLayout(YEAR);
-  const details = tiles.filter((t) => t.kind === "detail");
-  assert.ok(details.length > 0);
-  for (const t of details) {
-    assert.ok(t.kind === "detail" && t.alt.startsWith("Detail crop of "));
-    assert.ok(t.kind === "detail" && t.src.startsWith("/images/"));
+  const ys = [...new Set(tiles.map((t) => t.y))].sort((a, b) => a - b);
+  ys.forEach((y, i) => assert.equal(y, i * PITCH_Y));
+  // Within a segment, horizontally adjacent tiles are exactly one gutter apart.
+  for (const a of tiles) {
+    const b = tiles.find((t) => t.segment === a.segment && t.row === a.row && t.col === a.col + 1);
+    if (b) assert.equal(b.x - (a.x + a.w), GUTTER);
+  }
+});
+
+test("no two tiles share a cell", () => {
+  const { tiles } = buildLayout(YEAR);
+  const keys = tiles.map((t) => `${t.segment}:${t.col}:${t.row}`);
+  assert.equal(new Set(keys).size, keys.length);
+});
+
+test("each segment starts with a title card in its first cell", () => {
+  const { tiles, segments } = buildLayout(YEAR);
+  for (const s of segments) {
+    const first = tiles.find((t) => t.segment === s.index && t.col === 0 && t.row === 0);
+    assert.equal(first?.kind, "card", `segment ${s.index} (${s.label})`);
+  }
+  const fh = tiles.find((t) => t.kind === "card" && t.title === "Foundation Health");
+  assert.ok(fh && fh.kind === "card" && fh.sub === "UX/UI Designer" && fh.meta === "2025 – Now");
+});
+
+test("every real image appears exactly once, in case-study order, with no synthetic crops", () => {
+  const { tiles } = buildLayout(YEAR);
+  const images = tiles.filter((t) => t.kind === "image");
+  const expected = caseStudies.flatMap((s) => imagesOf(s).map((img) => `${s.slug} ${img.src}`));
+  assert.deepEqual(images.map((t) => t.kind === "image" && `${t.slug} ${t.src}`).sort(), expected.sort());
+  assert.ok(tiles.every((t) => ["image", "card", "placeholder"].includes(t.kind)));
+});
+
+test("placeholders appear only in chapters with no work", () => {
+  const { tiles, segments } = buildLayout(YEAR);
+  for (const t of tiles.filter((x) => x.kind === "placeholder")) {
+    assert.equal(segments[t.segment].entry.kind, "chapter");
+  }
+  for (const s of segments.filter((x) => x.entry.kind === "project")) {
+    assert.ok(!tiles.some((t) => t.segment === s.index && t.kind === "placeholder"));
   }
 });
 
