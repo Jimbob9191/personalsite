@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 function useClock() {
   const [now, setNow] = useState<string>("--:--:--");
@@ -20,6 +21,7 @@ function useClock() {
 }
 
 export default function StatusBar() {
+  const pathname = usePathname();
   const time = useClock();
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
@@ -37,6 +39,9 @@ export default function StatusBar() {
     } catch {}
     setTheme(next);
   };
+
+  // The canvas homepage is always on cream and has its own bottom pill.
+  if (pathname === "/") return null;
 
   return (
     <footer className="statusbar">

@@ -16,6 +16,9 @@ export default function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  // The canvas homepage has its own pills instead of the receipt top bar.
+  if (pathname === "/") return null;
+
   return (
     <header className="topbar">
       <Link href="/" className="topbar-mark">[ {profile.initials} ]</Link>
