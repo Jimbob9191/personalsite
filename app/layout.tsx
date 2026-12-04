@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel";
+import { GeistSans } from "geist/font/sans";
 import Header from "@/components/Header";
 import StatusBar from "@/components/StatusBar";
 import { profile } from "@/lib/site";
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${GeistMono.variable} ${GeistPixelSquare.variable}`}
+      className={`${GeistMono.variable} ${GeistPixelSquare.variable} ${GeistSans.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
