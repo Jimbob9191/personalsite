@@ -49,7 +49,6 @@ export default function Home() {
             Photos
             <PhotoStack />
           </Link>
-          <span>→</span>
         </li>
       </ul>
 

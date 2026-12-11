@@ -87,8 +87,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .section { margin-top: 28px; }
 
 /* Tiny fanned stack of photos beside the Photos link. */
-.photos-link { position: relative; }
-.stack { position: absolute; left: calc(100% + 14px); top: 50%; width: 26px; height: 34px; transform: translateY(-50%); pointer-events: none; }
+/* The link spans the row, so the stack floats at its right edge and hover works anywhere on the row. */
+.photos-link { position: relative; flex: 1; }
+.stack { position: absolute; right: 14px; top: 50%; width: 26px; height: 34px; transform: translateY(-50%); pointer-events: none; }
 .stack img {
   position: absolute; inset: 0; width: 26px; height: 34px; object-fit: cover;
   border: 2px solid #fff; border-radius: 3px;
@@ -101,3 +102,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .photos-link:hover .stack img:nth-child(1), .photos-link:focus-visible .stack img:nth-child(1) { transform: rotate(-16deg) translate(-12px, 2px); }
 .photos-link:hover .stack img:nth-child(2), .photos-link:focus-visible .stack img:nth-child(2) { transform: rotate(12deg) translate(12px, 2px); }
 .photos-link:hover .stack img:nth-child(3), .photos-link:focus-visible .stack img:nth-child(3) { transform: rotate(-2deg) translateY(-4px) scale(1.06); }
+/* The Photos link is the only item in its row, so undo the grey detail style. */
+.rows li > .photos-link { font-family: var(--sans); font-size: inherit; color: var(--ink); white-space: normal; }
+.rows li > .photos-link:hover { color: var(--muted); }
