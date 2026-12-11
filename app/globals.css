@@ -107,3 +107,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .rows li > .photos-link { font-family: var(--sans); font-size: inherit; color: var(--ink); white-space: normal; }
 .rows li > .photos-link:hover { color: var(--muted); }
 .icons.section { margin-top: 14px; }
+
+/* Hand-drawn marks (components/Marks.tsx). They are drawn against the desktop column,
+   so they hide on screens too narrow to hold it, where the text wraps differently. */
+main { position: relative; }
+.marks { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; z-index: 1; }
+.marks svg { position: absolute; top: 0; left: 0; }
+@media (max-width: 639px) { .marks:not(.marks-editing) { display: none; } }
+.marks-editing { pointer-events: auto; mix-blend-mode: normal; }
+.marks-status { position: fixed; left: 16px; top: 16px; margin: 0; padding: 4px 8px; border-radius: 6px; background: #111; color: #fff; font-family: var(--mono); font-size: 11px; z-index: 10; }

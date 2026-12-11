@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:annotate": "NEXT_PUBLIC_AGENTATION=1 next dev",
+    "dev:draw": "NEXT_PUBLIC_DRAW=1 next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -21,6 +22,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "agentation": "^3.1.2",
+    "drawesome": "^0.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
     "tailwindcss": "^4",

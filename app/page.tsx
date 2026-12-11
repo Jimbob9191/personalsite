@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Marks from "@/components/Marks";
 import PhotoStack from "@/components/PhotoStack";
 import SocialIcons from "@/components/SocialIcons";
 import RoleTyper from "@/components/RoleTyper";
@@ -54,6 +55,7 @@ export default function Home() {
       </ul>
 
       <SocialIcons />
+      <Marks />
     </main>
   );
 }
