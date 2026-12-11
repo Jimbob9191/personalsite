@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Barcode, Item, Receipt, Rule } from "@/components/Receipt";
 import CaseStudyBlocks from "@/components/CaseStudyBlocks";
+import ProjectCard from "@/components/ProjectCard";
 import { caseStudies } from "@/lib/case-studies";
+import { coverOf } from "@/lib/site";
+import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,6 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return study ? { title: study.title, description: study.summary } : {};
 }
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
   const index = caseStudies.findIndex((s) => s.slug === slug);
@@ -24,32 +28,44 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const study = caseStudies[index];
   const next = caseStudies[(index + 1) % caseStudies.length];
-  const no = String(index + 1).padStart(2, "0");
 
   return (
-    <Receipt wide>
-      <div className="crumbs">
-        <Link href="/work">← Work</Link>
-        <span className="muted">Item {no}/{String(caseStudies.length).padStart(2, "0")}</span>
-      </div>
-      <Rule variant="stars" />
-      <h1 className="display">{study.title}</h1>
-      <p className="lead">{study.summary}</p>
-      <Rule />
-      <div className="items">
-        <Item label="Year" value={study.year} />
-        <Item label="Tags" value={study.tags.join(" / ")} />
-      </div>
-      <Rule />
+    <main id="main" className="page page-wide">
+      <header className={styles.column}>
+        <div className={styles.crumbs}>
+          <Link href="/work" className={`label ${styles.back}`}>← Work</Link>
+          <span className="label">
+            {pad(index + 1)}/{pad(caseStudies.length)}
+          </span>
+        </div>
+        <h1 className={styles.title}>{study.title}</h1>
+        <p className={styles.summary}>{study.summary}</p>
+        <dl className={styles.meta}>
+          <div>
+            <dt className="label">Year</dt>
+            <dd>{study.year}</dd>
+          </div>
+          <div>
+            <dt className="label">Tags</dt>
+            <dd>{study.tags.join(", ")}</dd>
+          </div>
+        </dl>
+      </header>
 
-      <CaseStudyBlocks blocks={study.blocks} />
+      <div className={styles.body}>
+        <CaseStudyBlocks blocks={study.blocks} />
+      </div>
 
-      <Rule variant="double" />
-      <Link href={`/work/${next.slug}`} className="next">
-        <span className="muted upper small">Next item</span>
-        <span className="next-title">{next.title} →</span>
-      </Link>
-      <Barcode value={`JMB-${no}-${study.year}`} />
-    </Receipt>
+      <section className={styles.next} aria-labelledby="next-h">
+        <h2 id="next-h" className={`label ${styles.nextHead}`}>Next project</h2>
+        <ProjectCard
+          href={`/work/${next.slug}`}
+          title={next.title}
+          meta={`${next.year} · ${next.tags[1] ?? next.tags[0]}`}
+          cover={coverOf(next)}
+          aspect="16 / 10"
+        />
+      </section>
+    </main>
   );
 }

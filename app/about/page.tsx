@@ -1,55 +1,52 @@
 import type { Metadata } from "next";
-import { Barcode, Receipt, Rule, Section } from "@/components/Receipt";
 import { experience, profile } from "@/lib/site";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "About" };
 
 export default function About() {
   return (
-    <Receipt>
-      <Rule variant="stars" />
-      <p className="eyebrow center">About</p>
-      <h1 className="display center">Hey, I&apos;m James</h1>
-      <Rule />
+    <main id="main" className="page">
+      <p className="label">About</p>
+      <h1 className={styles.title}>Hey, I&apos;m James</h1>
 
-      <div className="prose">
+      <div className={styles.prose}>
         <p>
           I&apos;m a UX/UI designer with over five years of experience across fintech,
           healthcare and ecommerce, working with both early-stage startups and established brands.
         </p>
         <p>
           I care about design that earns trust: the kind that gets out of the way and lets people do
-          what they actually came to do. Currently designing at {profile.current.name}, previously at
-          Pavers Shoes and COEO. Open to well-considered problems at companies that care about craft.
+          what they actually came to do. Currently designing at{" "}
+          <a href={profile.current.href} className="link" target="_blank" rel="noopener noreferrer">
+            {profile.current.name}
+          </a>
+          , previously at Pavers Shoes and COEO. Open to well-considered problems at companies that
+          care about craft.
         </p>
         <p>
           Outside of work I&apos;m usually shooting photos, playing games, or playing with whatever AI
           tool just dropped.
         </p>
       </div>
-      <Rule />
 
-      <Section label="Experience">
-        <ul className="ledger">
+      <section aria-labelledby="experience">
+        <h2 id="experience" className={`label ${styles.sectionLabel}`}>Experience</h2>
+        <ul className={styles.list}>
           {experience.map((e) => (
             <li key={`${e.company}-${e.role}`}>
-              <details>
-                <summary>
-                  <span className="item-row">
-                    <span className="item-label">{e.company}</span>
-                    <span className="item-leader" aria-hidden />
-                    <span className="item-value tabular">{e.period}</span>
-                  </span>
-                  <span className="item-sub">{e.role}</span>
+              <details className={styles.item}>
+                <summary className={styles.summary}>
+                  <span className={styles.company}>{e.company}</span>
+                  <span className={`${styles.role} muted`}>{e.role}</span>
+                  <span className={styles.period}>{e.period}</span>
                 </summary>
-                <p className="ledger-body">{e.description}</p>
+                <p className={`${styles.desc} muted`}>{e.description}</p>
               </details>
             </li>
           ))}
         </ul>
-      </Section>
-      <Rule variant="double" />
-      <Barcode value="JMB-ABOUT-2026" />
-    </Receipt>
+      </section>
+    </main>
   );
 }

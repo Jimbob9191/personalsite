@@ -1,7 +1,5 @@
 import type { Block } from "@/lib/case-studies";
-import Lightbox from "@/components/Lightbox";
-import Strip from "@/components/Strip";
-import { Item } from "@/components/Receipt";
+import styles from "./CaseStudyBlocks.module.css";
 
 /** Splits a paragraph into text runs and "- " bullet lists. */
 function Paragraph({ text }: { text: string }) {
@@ -17,7 +15,7 @@ function Paragraph({ text }: { text: string }) {
   const flushBullets = () => {
     if (bullets.length)
       out.push(
-        <ul key={out.length} className="bullets">
+        <ul key={out.length}>
           {bullets.map((b, i) => (
             <li key={i}>{b}</li>
           ))}
@@ -40,34 +38,41 @@ function Paragraph({ text }: { text: string }) {
   return <>{out}</>;
 }
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export default function CaseStudyBlocks({ blocks }: { blocks: Block[] }) {
   let section = 0;
+  let fig = 0;
 
   return (
-    <div className="blocks">
+    <div className={styles.blocks}>
       {blocks.map((block, i) => {
         if (block.type === "text" || block.type === "metrics") {
           const heading = block.title ? (
-            <h2 className="block-heading">
-              <span className="muted">{String(++section).padStart(2, "0")}</span> {block.title}
+            <h2 className={styles.heading}>
+              <span className="label">{pad(++section)}</span>
+              {block.title}
             </h2>
           ) : null;
 
           if (block.type === "metrics") {
             return (
-              <section key={i} className="block">
+              <section key={i} className={styles.text}>
                 {heading}
-                <div className="items">
+                <dl className={styles.metrics}>
                   {block.items.map((m) => (
-                    <Item key={m.label} label={m.label} value={m.value} />
+                    <div key={m.label} className={styles.metric}>
+                      <dd className={styles.metricValue}>{m.value}</dd>
+                      <dt className="label">{m.label}</dt>
+                    </div>
                   ))}
-                </div>
+                </dl>
               </section>
             );
           }
 
           return (
-            <section key={i} className="block prose">
+            <section key={i} className={`${styles.text} ${styles.prose}`}>
               {heading}
               {block.paragraphs.map((p, j) => (
                 <Paragraph key={j} text={p} />
@@ -77,22 +82,38 @@ export default function CaseStudyBlocks({ blocks }: { blocks: Block[] }) {
         }
 
         if (block.type === "carousel") {
+          const n = ++fig;
           return (
-            <div key={i} className="block">
-              <Strip images={block.images} caption={block.caption} />
-            </div>
+            <figure key={i} className={styles.figure}>
+              <div className={styles.carousel} tabIndex={0} aria-label={block.caption ?? "Image carousel"}>
+                {block.images.map((img, j) => (
+                  <div key={img.src} className={styles.slide}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+                    <span className={`label ${styles.count}`}>
+                      {pad(j + 1)}/{pad(block.images.length)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <figcaption className={styles.caption}>
+                <span className="label">Fig. {pad(n)}</span>
+                {block.caption && <span className="label">{block.caption}</span>}
+              </figcaption>
+            </figure>
           );
         }
 
+        const n = ++fig;
         return (
-          <figure key={i} className="block frame">
-            <Lightbox src={block.src} alt={block.alt}>
+          <figure key={i} className={styles.figure}>
+            <div className={styles.frame}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={block.src} alt={block.alt} loading="lazy" />
-            </Lightbox>
-            <figcaption>
-              <span>FIG.{String(i + 1).padStart(2, "0")}</span>
-              <span>{block.caption ?? block.alt}</span>
+              <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
+            </div>
+            <figcaption className={styles.caption}>
+              <span className="label">Fig. {pad(n)}</span>
+              {block.caption && <span className="label">{block.caption}</span>}
             </figcaption>
           </figure>
         );

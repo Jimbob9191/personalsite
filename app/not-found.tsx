@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { Receipt, Rule } from "@/components/Receipt";
 
 export default function NotFound() {
   return (
-    <Receipt>
-      <Rule variant="stars" />
-      <h1 className="display center">404</h1>
-      <p className="center upper">Item not found</p>
-      <Rule />
-      <p className="center"><Link href="/">← Back to index</Link></p>
-    </Receipt>
+    <main id="main" className="page">
+      <p className="label">Error 404</p>
+      <h1 style={{ margin: "8px 0 12px", fontSize: 15, fontWeight: 500 }}>Page not found</h1>
+      <p className="muted" style={{ margin: "0 0 24px" }}>
+        This page doesn&apos;t exist, or it moved.
+      </p>
+      <Link href="/" className="link">
+        ← Back home
+      </Link>
+    </main>
   );
 }

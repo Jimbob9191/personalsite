@@ -1,0 +1,142 @@
+.title {
+  margin: 8px 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.intro {
+  margin: 0 0 28px;
+  max-width: 46ch;
+}
+
+.email {
+  display: inline-block;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  word-break: break-all;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 150ms;
+}
+
+.email:hover { text-decoration-color: var(--ink); }
+
+/* Mock "New Message" window */
+
+.compose {
+  margin: 40px 0 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 24px 60px -24px rgba(0, 0, 0, 0.22);
+}
+
+.composeBar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  padding: 0 10px 0 14px;
+  background: #f5f5f7;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+}
+
+.composeTitle {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: #0a84ff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 150ms, transform 150ms;
+}
+
+.send:hover { background: #0070e0; }
+.send:active { transform: scale(0.97); }
+
+.fields { margin: 0; }
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+}
+
+.field dt { color: var(--muted); }
+.field dd { margin: 0; min-width: 0; }
+
+.chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: rgba(10, 132, 255, 0.1);
+  color: #0a6fd8;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.body {
+  margin: 0;
+  padding: 14px 16px 56px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Contacts list */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.list li { border-bottom: 1px solid var(--line); }
+
+.row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.arrow {
+  color: var(--faint);
+  transition: color 150ms, transform 200ms var(--ease);
+}
+
+.row:hover .arrow {
+  color: var(--ink);
+  transform: translate(2px, -2px);
+}

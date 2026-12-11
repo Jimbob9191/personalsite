@@ -1,0 +1,230 @@
+/* macOS-style dock with a liquid glass pill. */
+
+.dock {
+  --icon: 48px;
+  --gap: 10px;
+  --pad-x: 10px;
+  --pad-y: 8px;
+  --radius-dock: 26px;
+  --grow: 0px;
+
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 1000;
+  max-width: calc(100vw - 16px);
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Glass ---------- */
+
+.glass {
+  position: absolute;
+  inset-block: 0;
+  /* Widens with magnification so icons stay inside the pill. */
+  inset-inline: calc(var(--grow) * -0.5);
+  border-radius: var(--radius-dock);
+  pointer-events: none;
+
+  /* Faint cool-grey tint so the pill reads on a white page. */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(240, 242, 246, 0.32) 55%, rgba(228, 231, 237, 0.42) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(14px) saturate(185%) brightness(1.04);
+
+  box-shadow:
+    /* inner specular: bright top rim, soft inner glow, faint bottom rim */
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.6),
+    inset 0 8px 16px -10px rgba(255, 255, 255, 0.9),
+    inset 0 -10px 18px -14px rgba(0, 0, 0, 0.12),
+    /* outline + drop shadow */
+    0 0 0 0.5px rgba(0, 0, 0, 0.09),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 12px 32px -10px rgba(20, 30, 50, 0.22);
+}
+
+/* Chromium: real refraction of whatever scrolls behind the pill. */
+.dock[data-refract] .glass {
+  backdrop-filter: url(#dock-refract) blur(10px) saturate(185%) brightness(1.04);
+}
+
+/* Top-edge sheen. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 50% 1px;
+  border-radius: calc(var(--radius-dock) - 1px) calc(var(--radius-dock) - 1px) 40% 40% / calc(var(--radius-dock) - 1px) calc(var(--radius-dock) - 1px) 18px 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  opacity: 0.8;
+}
+
+/* Rim light: a 1.5px gradient border, brightest top-left and bottom-right. */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.2) 30%,
+    rgba(200, 205, 215, 0.35) 55%,
+    rgba(255, 255, 255, 0.15) 75%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* ---------- Icons ---------- */
+
+.list {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  margin: 0;
+  padding: var(--pad-y) var(--pad-x);
+  list-style: none;
+}
+
+.item {
+  --s: 1;
+  position: relative;
+  width: var(--icon);
+  height: var(--icon);
+  flex: none;
+  will-change: transform;
+}
+
+.link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.bounce {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mag {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(var(--s));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.12)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+}
+
+.link:active .icon {
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.12)) brightness(0.86);
+}
+
+.bouncing {
+  animation: bounce 620ms var(--ease);
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-18px); }
+  55% { transform: translateY(0); }
+  72% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- Tooltip ---------- */
+
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  /* Rides above the magnified icon. */
+  transform: translate(-50%, calc((1 - var(--s)) * var(--icon) + 4px));
+  padding: 3px 9px 4px;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 0.5px rgba(0, 0, 0, 0.1),
+    0 4px 12px -4px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.item:hover .tip,
+.link:focus-visible .tip {
+  opacity: 1;
+  transform: translate(-50%, calc((1 - var(--s)) * var(--icon)));
+}
+
+/* ---------- Active dot ---------- */
+
+.dot {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.62);
+  pointer-events: none;
+}
+
+/* ---------- Small / touch ---------- */
+
+@media (max-width: 639px) {
+  .dock {
+    --icon: 44px;
+    --gap: 8px;
+    --pad-x: 8px;
+    --pad-y: 7px;
+    --radius-dock: 22px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .link:focus-visible { border-radius: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouncing { animation: none; }
+  .tip { transition: none; }
+}

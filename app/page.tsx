@@ -1,66 +1,82 @@
-import Link from "next/link";
-import { Item, Receipt, Rule, Section, Barcode } from "@/components/Receipt";
-import WorkIndex from "@/components/WorkIndex";
-import Strip from "@/components/Strip";
-import { contacts, photos, profile, workItems } from "@/lib/site";
+import ProjectCard from "@/components/ProjectCard";
+import { contacts, experience, profile, socials, workItems } from "@/lib/site";
+import styles from "./page.module.css";
 
 export default function Home() {
   const work = workItems();
+  const email = contacts.find((c) => c.label === "Email");
+  const elsewhere = [...(email ? [email] : []), ...socials];
 
   return (
-    <Receipt>
-      <Rule variant="stars" />
-      <p className="eyebrow center">Portfolio — Receipt No. 0001</p>
-      <h1 className="display display-name center">{profile.name}</h1>
-      <p className="center muted upper">{profile.role}</p>
-      <Rule />
+    <main id="main" className="page page-wide">
+      <header className={styles.column}>
+        <h1 className={styles.name}>{profile.name}</h1>
+        <p className="muted">{profile.role}</p>
+        <p className={styles.intro}>
+          I design digital products that earn trust: interfaces that get out of the way and let people do
+          what they came to do.
+        </p>
+        <p className={styles.now}>
+          <span className="label">Now</span>
+          <a className="link" href={profile.current.href} target="_blank" rel="noopener noreferrer">
+            {profile.current.name}
+          </a>
+        </p>
+      </header>
 
-      <div className="items">
-        <Item
-          label="Now"
-          value={
-            <a href={profile.current.href} target="_blank" rel="noopener noreferrer">
-              {profile.current.name} ↗
-            </a>
-          }
-        />
-        <Item label="Experience" value={profile.experience} />
-        <Item label="Sectors" value="Fintech / Health / Ecom" />
-      </div>
-      <Rule />
-
-      <p className="lead">
-        I design digital products that earn trust: interfaces that get out of the way and let
-        people do what they came to do.
-      </p>
-      <Rule />
-
-      <Section label="Selected work">
-        <WorkIndex rows={work} />
-        <Rule />
-        <Item label={<strong>Total items</strong>} value={<strong>{String(work.length).padStart(2, "0")}</strong>} />
-      </Section>
-      <Rule />
-
-      <Section label="Film / Photos">
-        <Strip images={photos.map((p) => ({ ...p, alt: "Photograph by James" }))} caption="Roll 01" tall />
-      </Section>
-      <Rule />
-
-      <Section label="Contact">
-        <div className="items">
-          {contacts.map((c) => (
-            <Item key={c.label} label={c.label} value={<a href={c.href}>{c.display}</a>} />
-          ))}
+      <section className={styles.section} aria-labelledby="work-h">
+        <div className={styles.head}>
+          <h2 id="work-h" className="label">Selected work</h2>
+          <span className="label">{String(work.length).padStart(2, "0")}</span>
         </div>
-      </Section>
-      <Rule variant="double" />
+        <ul className={styles.grid}>
+          {work.map((w) => (
+            <li key={w.slug}>
+              <ProjectCard href={`/work/${w.slug}`} title={w.title} meta={`${w.year} · ${w.type}`} cover={w.cover} />
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <p className="center upper">Thank you for visiting</p>
-      <p className="center muted small">
-        <Link href="/about">More about me →</Link>
-      </p>
-      <Barcode value="JMB-2026-0001" />
-    </Receipt>
+      <section className={`${styles.section} ${styles.column}`} aria-labelledby="exp-h">
+        <h2 id="exp-h" className={`label ${styles.head}`}>Experience</h2>
+        <ul className={styles.list}>
+          {experience.map((e) => (
+            <li key={`${e.company}-${e.role}`} className={styles.row}>
+              <span className={styles.primary}>{e.company}</span>
+              <span className={styles.secondary}>{e.role}</span>
+              <span className={styles.year}>{e.period.replace(" – ", "–")}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={`${styles.section} ${styles.column}`} aria-labelledby="else-h">
+        <h2 id="else-h" className={`label ${styles.head}`}>Elsewhere</h2>
+        <ul className={styles.list}>
+          {elsewhere.map((c) => {
+            const external = c.href.startsWith("http");
+            return (
+              <li key={c.label}>
+                <a
+                  className={`${styles.row} ${styles.rowLink}`}
+                  href={c.href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  <span className={styles.primary}>{c.label}</span>
+                  <span className={styles.secondary}>{c.display}</span>
+                  <span className={styles.year} aria-hidden="true">↗</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <footer className={`${styles.column} ${styles.footer}`}>
+        <span className="label">Last updated 12.2026</span>
+        <span className="label">Designed &amp; built by James</span>
+      </footer>
+    </main>
   );
 }

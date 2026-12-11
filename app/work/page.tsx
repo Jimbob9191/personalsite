@@ -1,22 +1,14 @@
 import type { Metadata } from "next";
-import { Barcode, Receipt, Rule } from "@/components/Receipt";
-import WorkIndex from "@/components/WorkIndex";
+import Finder from "@/components/finder/Finder";
 import { workItems } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Work" };
 
 export default function Work() {
-  const rows = workItems();
+  const items = workItems().map(({ slug, title, year, type, cover }) => ({ slug, title, year, type, cover }));
   return (
-    <Receipt>
-      <Rule variant="stars" />
-      <p className="eyebrow center">Index — {String(rows.length).padStart(2, "0")} items</p>
-      <h1 className="display center">Work</h1>
-      <p className="center muted">A limited selection of work from the past few years.</p>
-      <Rule />
-      <WorkIndex rows={rows} showType />
-      <Rule variant="double" />
-      <Barcode value="JMB-WORK-INDEX" />
-    </Receipt>
+    <main id="main" className="page page-wide">
+      <Finder title="Work" items={items} />
+    </main>
   );
 }
