@@ -1,8 +1,9 @@
 import Link from "next/link";
+import SocialIcons from "@/components/SocialIcons";
 import RoleTyper from "@/components/RoleTyper";
 import LeedsTime from "@/components/LeedsTime";
 import { caseStudies } from "@/lib/case-studies";
-import { contacts, experience, profile } from "@/lib/site";
+import { experience, profile } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -50,16 +51,7 @@ export default function Home() {
       </ul>
 
       <h2>Elsewhere</h2>
-      <ul className="rows">
-        {contacts.map((c) => (
-          <li key={c.label}>
-            <a href={c.href} {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}>
-              {c.label}
-            </a>
-            <span>{c.display}</span>
-          </li>
-        ))}
-      </ul>
+      <SocialIcons />
     </main>
   );
 }
