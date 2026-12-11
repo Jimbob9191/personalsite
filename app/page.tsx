@@ -1,11 +1,15 @@
 import Link from "next/link";
+import LeedsTime from "@/components/LeedsTime";
 import { caseStudies } from "@/lib/case-studies";
 import { contacts, experience, profile } from "@/lib/site";
 
 export default function Home() {
   return (
     <main>
-      <h1>{profile.name}</h1>
+      <div className="title-row">
+        <h1>{profile.name}</h1>
+        <LeedsTime />
+      </div>
       <p className="muted">{profile.role}</p>
       <hr />
       <p>

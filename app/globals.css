@@ -64,3 +64,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .photos { display: grid; gap: 16px; margin-top: 24px; }
 .photos img { border-radius: 8px; width: 100%; }
 .prose figure img + img { margin-top: 12px; }
+
+.title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.title-row > span { font-variant-numeric: tabular-nums; }
