@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RoleTyper from "@/components/RoleTyper";
 import LeedsTime from "@/components/LeedsTime";
 import { caseStudies } from "@/lib/case-studies";
 import { contacts, experience, profile } from "@/lib/site";
@@ -10,14 +11,10 @@ export default function Home() {
         <h1>{profile.name}</h1>
         <LeedsTime />
       </div>
-      <p className="muted">{profile.role}</p>
+      <RoleTyper />
       <hr />
-      <p>
-        I design digital products that earn trust: interfaces that get out of the way and let people
-        do what they came to do.
-      </p>
 
-      <h2>Work</h2>
+      <h2>Roles</h2>
       <ul className="rows">
         {experience.map((e) => (
           <li key={`${e.company}-${e.role}`}>
@@ -29,7 +26,7 @@ export default function Home() {
         ))}
       </ul>
 
-      <h2>Projects</h2>
+      <h2>Case studies</h2>
       <ul className="rows">
         {caseStudies.map((s) => (
           <li key={s.slug}>
