@@ -14,13 +14,16 @@ export async function GET() {
 export async function POST(req: Request) {
   if (!enabled) return new Response("Not found", { status: 404 });
 
-  const { board, strokes, svg } = await req.json();
-  if (!Array.isArray(strokes) || typeof svg !== "string" || !svg.startsWith("<svg")) {
+  // under: highlighter ink, drawn behind the text. over: every other pen, drawn on top.
+  const { board, strokes, under, over } = await req.json();
+  const isSvg = (v: unknown) => typeof v === "string" && (v === "" || v.startsWith("<svg"));
+  if (!Array.isArray(strokes) || !isSvg(under) || !isSvg(over)) {
     return new Response("Bad request", { status: 400 });
   }
 
   const lib = path.join(process.cwd(), "lib");
   await writeFile(path.join(lib, "marks.json"), JSON.stringify({ board, strokes }) + "\n");
-  await writeFile(path.join(lib, "marks.svg"), strokes.length ? svg : "");
+  await writeFile(path.join(lib, "marks-under.svg"), under);
+  await writeFile(path.join(lib, "marks-over.svg"), over);
   return Response.json({ ok: true, strokes: strokes.length });
 }

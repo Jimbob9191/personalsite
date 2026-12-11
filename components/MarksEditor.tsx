@@ -3,9 +3,22 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { DrawHandle, Stroke } from "drawesome";
-import "drawesome/styles.css";
 
-const Draw = dynamic(() => import("drawesome").then((m) => m.Draw), { ssr: false });
+const Draw = dynamic(() => import("@/components/DrawWithStyles").then((m) => m.Draw), { ssr: false });
+
+/**
+ * Splits the drawing in two: highlighter ink goes behind the text, every other pen on top.
+ * Eraser passes go in both, so erasing still cuts whatever ink it crossed.
+ */
+async function split(strokes: Stroke[], board: { w: number; h: number }) {
+  // Loaded on demand, so the library never ships to visitors.
+  const { toSvg } = await import("drawesome");
+  const layer = (keep: (s: Stroke) => boolean) => {
+    const picked = strokes.filter((s) => s.erase || keep(s));
+    return picked.some((s) => !s.erase) ? toSvg(picked, board.w, board.h, null) : "";
+  };
+  return { under: layer((s) => s.pen === "highlighter"), over: layer((s) => s.pen !== "highlighter") };
+}
 
 /** Drawing mode: draw over the page, and each change saves to lib/marks.svg. */
 export default function MarksEditor() {
@@ -36,10 +49,11 @@ export default function MarksEditor() {
       const draw = ref.current;
       if (!draw) return;
       setStatus("Saving…");
+      const board = draw.getSize();
       const res = await fetch("/api/marks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ board: draw.getSize(), strokes, svg: draw.toSvg() }),
+        body: JSON.stringify({ board, strokes, ...(await split(strokes, board)) }),
       });
       if (res.ok) lastSaved.current = json;
       setStatus(res.ok ? `Saved ${strokes.length} marks` : "Save failed: check the terminal");
