@@ -87,9 +87,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .section { margin-top: 28px; }
 
 /* Tiny fanned stack of photos beside the Photos link. */
-/* The link spans the row, so the stack floats at its right edge and hover works anywhere on the row. */
+/* The stack floats off the grid, in the margin left of the text. The link spans the row, so hover works anywhere on it. */
 .photos-link { position: relative; flex: 1; }
-.stack { position: absolute; right: 14px; top: 50%; width: 26px; height: 34px; transform: translateY(-50%); pointer-events: none; }
+.stack { position: absolute; right: calc(100% + 18px); top: 50%; width: 26px; height: 34px; transform: translateY(-50%); pointer-events: none; }
 .stack img {
   position: absolute; inset: 0; width: 26px; height: 34px; object-fit: cover;
   border: 2px solid #fff; border-radius: 3px;
@@ -105,3 +105,5 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 /* The Photos link is the only item in its row, so undo the grey detail style. */
 .rows li > .photos-link { font-family: var(--sans); font-size: inherit; color: var(--ink); white-space: normal; }
 .rows li > .photos-link:hover { color: var(--muted); }
+/* Narrow screens have no margin to float into, so the stack moves to the row's right edge. */
+@media (max-width: 680px) { .stack { right: 14px; } }
