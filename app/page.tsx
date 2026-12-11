@@ -14,7 +14,7 @@ export default function Home() {
       <RoleTyper />
       <hr />
 
-      <h2>Roles</h2>
+      <h2>Experience</h2>
       <ul className="rows">
         {experience.map((e) => (
           <li key={`${e.company}-${e.role}`}>
@@ -26,8 +26,13 @@ export default function Home() {
         ))}
       </ul>
 
-      <h2>Case studies</h2>
+      <h2>Projects</h2>
       <ul className="rows">
+        {/* No page yet. Add it to lib/case-studies.ts to give it one. */}
+        <li>
+          <span>Design Parity</span>
+          <span>2026</span>
+        </li>
         {caseStudies.map((s) => (
           <li key={s.slug}>
             <Link href={`/work/${s.slug}`}>{s.title}</Link>

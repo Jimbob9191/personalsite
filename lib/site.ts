@@ -15,18 +15,11 @@ export const experience = [
       "Designing patient and client-facing products from zero to one, leading design on key products across rapid iteration cycles, prototyping web tools and interfaces, design system work and brand development.",
   },
   {
-    period: "2024 – 2025",
-    company: "Pavers Shoes",
-    role: "UX/UI Developer",
-    description:
-      "Built React-based design system and component library in Storybook, championed WCAG accessibility compliance, and delivered digital rebrand in two weeks. Redesigned unified design systems for multiple brands and partnered with developers to implement user-friendly Sanity CMS.",
-  },
-  {
-    period: "2020 – 2024",
+    period: "2020 – 2025",
     company: "Pavers Shoes",
     role: "UX/UI Designer",
     description:
-      "Created wireframes, prototypes and user flows incorporating user personas and journey mapping. Designed page section library for Jones Bootmaker site enabling faster content creation, and designed and executed A/B and multivariate tests for CRO initiatives.",
+      "Created wireframes, prototypes and user flows incorporating user personas and journey mapping. Designed page section library for Jones Bootmaker site enabling faster content creation, and designed and executed A/B and multivariate tests for CRO initiatives. Built React-based design system and component library in Storybook, championed WCAG accessibility compliance, and delivered digital rebrand in two weeks. Redesigned unified design systems for multiple brands and partnered with developers to implement user-friendly Sanity CMS.",
   },
   {
     period: "2020 – 2022",
