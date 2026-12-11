@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PhotoStack from "@/components/PhotoStack";
 import SocialIcons from "@/components/SocialIcons";
 import RoleTyper from "@/components/RoleTyper";
 import LeedsTime from "@/components/LeedsTime";
@@ -44,7 +45,10 @@ export default function Home() {
 
       <ul className="rows section">
         <li>
-          <Link href="/photos">Photos</Link>
+          <Link href="/photos" className="photos-link">
+            Photos
+            <PhotoStack />
+          </Link>
           <span>→</span>
         </li>
       </ul>
