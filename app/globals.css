@@ -107,3 +107,4 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .rows li > .photos-link:hover { color: var(--muted); }
 /* Narrow screens have no margin to float into, so the stack moves to the row's right edge. */
 @media (max-width: 680px) { .stack { right: 14px; } }
+.icons.section { margin-top: 14px; }

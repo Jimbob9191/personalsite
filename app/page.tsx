@@ -46,7 +46,7 @@ export default function Home() {
       <ul className="rows section">
         <li>
           <Link href="/photos" className="photos-link">
-            Photos
+            My photos
             <PhotoStack />
           </Link>
         </li>
