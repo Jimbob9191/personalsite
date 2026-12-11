@@ -16,8 +16,8 @@ html {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,7 +36,7 @@ main {
 }
 
 h1, h2, h3 { font-size: 1rem; font-weight: 500; margin: 0; }
-h2 { color: var(--muted); font-weight: 400; margin: 48px 0 12px; }
+h2 { color: var(--muted); font-weight: 400; margin: 28px 0 6px; }
 p { margin: 0 0 16px; }
 
 .muted { color: var(--muted); }
@@ -44,7 +44,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
 /* Lists of rows: name on the left, detail on the right. */
 .rows { list-style: none; margin: 0; padding: 0; }
-.rows li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.rows li { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
 .rows li > :last-child { color: var(--muted); white-space: nowrap; }
 .rows .sub { padding-left: 16px; }
 
@@ -65,10 +65,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .photos img { border-radius: 8px; width: 100%; }
 .prose figure img + img { margin-top: 12px; }
 
-.title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .title-row > span { font-variant-numeric: tabular-nums; }
+.clock { display: inline-flex; align-items: center; gap: 6px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.caret { display: inline-block; width: 1px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: currentColor; animation: blink 1s steps(1) infinite; }
+.caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -0.12em; background: #007aff; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
