@@ -1,5 +1,3 @@
-import { caseStudies, type CaseStudy } from "@/lib/case-studies";
-
 export const profile = {
   name: "James Molyneux-Birch",
   initials: "JMB",
@@ -52,32 +50,7 @@ export const contacts = [
   { label: "Dribbble", href: "https://dribbble.com/jamesmolyneuxbirch", display: "dribbble/jamesmolyneuxbirch" },
 ];
 
-/** Social profiles, shown on /links (the Safari page in the dock). */
-export const socials = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/jamesmolyneuxbirch/", display: "in/jamesmolyneuxbirch" },
-  { label: "Dribbble", href: "https://dribbble.com/jamesmolyneuxbirch", display: "dribbble.com/jamesmolyneuxbirch" },
-];
-
 export const photos = [9, 10, 11, 13, 14, 12, 15, 17, 1, 2, 3, 4, 5, 6, 7, 8, 16, 18].map((n) => ({
   src: `/images/carousel/${n}.jpg`,
   name: `IMG_${String(n).padStart(4, "0")}.JPG`,
 }));
-
-/** First image in a case study, used as the hover preview and the cover. */
-export function coverOf(study: CaseStudy): string | undefined {
-  for (const b of study.blocks) {
-    if (b.type === "image") return b.src;
-    if (b.type === "carousel" && b.images[0]) return b.images[0].src;
-  }
-}
-
-export function workItems() {
-  return caseStudies.map((s, i) => ({
-    no: String(i + 1).padStart(2, "0"),
-    slug: s.slug,
-    title: s.title,
-    year: s.year,
-    type: s.tags[1] ?? s.tags[0],
-    cover: coverOf(s),
-  }));
-}

@@ -1,24 +1,12 @@
 @import "tailwindcss";
 
-/* Shared tokens. Component styles live in CSS Modules next to each component. */
 :root {
   --bg: #ffffff;
   --ink: #111111;
-  --muted: #6f6f6f;
-  --faint: #a3a3a3;
-  --line: #ececec;
-  --card: #f6f6f6;
-  --accent: #2f3cff;
-
+  --muted: #8a8a8a;
+  --line: #ededed;
   --sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --mono: var(--font-geist-mono), ui-monospace, monospace;
-
-  --w: 640px;       /* text column */
-  --w-wide: 960px;  /* galleries and card grids */
-  --pad: clamp(20px, 5vw, 32px);
-  --dock-space: 120px; /* bottom padding so content clears the dock */
-  --radius: 16px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --w: 560px;
   color-scheme: light;
 }
 
@@ -31,44 +19,48 @@ html {
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-body { margin: 0; min-height: 100dvh; overflow-x: clip; }
+body { margin: 0; }
 
 a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-img, video { display: block; max-width: 100%; }
+a:hover { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; height: auto; }
 
-/* Page shell: every page wraps its content in <main className="page"> (or "page page-wide"). */
-.page {
-  width: 100%;
-  max-width: calc(var(--w) + var(--pad) * 2);
+main {
+  max-width: calc(var(--w) + 48px);
   margin: 0 auto;
-  padding: clamp(56px, 12vh, 120px) var(--pad) var(--dock-space);
+  padding: 96px 24px 120px;
 }
-.page-wide { max-width: calc(var(--w-wide) + var(--pad) * 2); }
 
-/* Small mono label, the "little bits of text". */
-.label {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+h1, h2, h3 { font-size: 1rem; font-weight: 500; margin: 0; }
+h2 { color: var(--muted); font-weight: 400; margin: 48px 0 12px; }
+p { margin: 0 0 16px; }
 
 .muted { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
-/* Inline text link. */
-.link { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color 150ms; }
-.link:hover { text-decoration-color: var(--ink); }
+/* Lists of rows: name on the left, detail on the right. */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.rows li > :last-child { color: var(--muted); white-space: nowrap; }
+.rows .sub { padding-left: 16px; }
 
-.skip { position: absolute; left: -9999px; }
-.skip:focus { left: 16px; top: 16px; background: var(--bg); padding: 8px 12px; z-index: 100; }
+/* Long-form pages: projects. */
+.back { display: inline-block; color: var(--muted); margin-bottom: 48px; }
+.back:hover { color: var(--ink); }
+.prose h2 { color: var(--ink); font-weight: 500; margin: 40px 0 12px; }
+.prose ul { list-style: disc; margin: 0 0 16px; padding-left: 20px; }
+.prose li { margin-bottom: 6px; }
+.prose figure { margin: 32px 0; }
+.prose figure img { border-radius: 8px; }
+.prose figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 0 0 16px; }
+.metrics dd { margin: 0; font-weight: 500; }
+.metrics dt { color: var(--muted); font-size: 13px; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-}
+.photos { display: grid; gap: 16px; margin-top: 24px; }
+.photos img { border-radius: 8px; width: 100%; }
+.prose figure img + img { margin-top: 12px; }

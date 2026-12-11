@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { Block } from "@/lib/case-studies";
 import { imageSize } from "@/lib/image-sizes";
-import styles from "./CaseStudyBlocks.module.css";
 
 /** Splits a paragraph into text runs and "- " bullet lists. */
 function Paragraph({ text }: { text: string }) {
@@ -40,84 +39,47 @@ function Paragraph({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export default function CaseStudyBlocks({ blocks }: { blocks: Block[] }) {
-  let section = 0;
-  let fig = 0;
-
   return (
-    <div className={styles.blocks}>
+    <>
       {blocks.map((block, i) => {
-        if (block.type === "text" || block.type === "metrics") {
-          const heading = block.title ? (
-            <h2 className={styles.heading}>
-              <span className="label">{pad(++section)}</span>
-              {block.title}
-            </h2>
-          ) : null;
-
-          if (block.type === "metrics") {
-            return (
-              <section key={i} className={styles.text}>
-                {heading}
-                <dl className={styles.metrics}>
-                  {block.items.map((m) => (
-                    <div key={m.label} className={styles.metric}>
-                      <dd className={styles.metricValue}>{m.value}</dd>
-                      <dt className="label">{m.label}</dt>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            );
-          }
-
+        if (block.type === "text") {
           return (
-            <section key={i} className={`${styles.text} ${styles.prose}`}>
-              {heading}
-              {block.paragraphs.map((p, j) => (
-                <Paragraph key={j} text={p} />
+            <section key={i}>
+              {block.title && <h2>{block.title}</h2>}
+              {block.paragraphs.map((t, j) => (
+                <Paragraph key={j} text={t} />
               ))}
             </section>
           );
         }
 
-        if (block.type === "carousel") {
-          const n = ++fig;
+        if (block.type === "metrics") {
           return (
-            <figure key={i} className={styles.figure}>
-              <div className={styles.carousel} tabIndex={0} aria-label={block.caption ?? "Image carousel"}>
-                {block.images.map((img, j) => (
-                  <div key={img.src} className={styles.slide}>
-                    <Image src={img.src} alt={img.alt} fill sizes="(max-width: 800px) 80vw, 640px" />
-                    <span className={`label ${styles.count}`}>
-                      {pad(j + 1)}/{pad(block.images.length)}
-                    </span>
+            <section key={i}>
+              {block.title && <h2>{block.title}</h2>}
+              <dl className="metrics">
+                {block.items.map((m) => (
+                  <div key={m.label}>
+                    <dd>{m.value}</dd>
+                    <dt>{m.label}</dt>
                   </div>
                 ))}
-              </div>
-              <figcaption className={styles.caption}>
-                <span className="label">Fig. {pad(n)}</span>
-                {block.caption && <span className="label">{block.caption}</span>}
-              </figcaption>
-            </figure>
+              </dl>
+            </section>
           );
         }
 
-        const n = ++fig;
+        const images = block.type === "carousel" ? block.images : [{ src: block.src, alt: block.alt }];
         return (
-          <figure key={i} className={styles.figure}>
-            <div className={styles.frame}>
-              <Image src={block.src} alt={block.alt} {...imageSize(block.src)} sizes="(max-width: 1024px) 100vw, 960px" />
-            </div>
-            <figcaption className={styles.caption}>
-              <span className="label">Fig. {pad(n)}</span>
-              {block.caption && <span className="label">{block.caption}</span>}
-            </figcaption>
+          <figure key={i}>
+            {images.map((img) => (
+              <Image key={img.src} src={img.src} alt={img.alt} {...imageSize(img.src)} sizes="(max-width: 608px) 100vw, 560px" />
+            ))}
+            {block.caption && <figcaption>{block.caption}</figcaption>}
           </figure>
         );
       })}
-    </div>
+    </>
   );
 }
