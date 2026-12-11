@@ -16,14 +16,16 @@ export default function Home() {
 
       <h2>Roles</h2>
       <ul className="rows">
-        {experience.map((e) => (
-          <li key={`${e.company}-${e.role}`}>
-            <span>
-              {e.company}, {e.role}
-            </span>
-            <span>{e.period}</span>
-          </li>
-        ))}
+        {experience.map((e, i) => {
+          // A role at the same company as the one above nests under it.
+          const sub = experience[i - 1]?.company === e.company;
+          return (
+            <li key={`${e.company}-${e.role}`} className={sub ? "sub" : undefined}>
+              <span>{sub ? e.role : `${e.company}, ${e.role}`}</span>
+              <span>{e.period}</span>
+            </li>
+          );
+        })}
       </ul>
 
       <h2>Case studies</h2>
