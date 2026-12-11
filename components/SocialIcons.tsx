@@ -27,7 +27,7 @@ const ICONS: Record<string, React.ReactNode> = {
 
 export default function SocialIcons() {
   return (
-    <ul className="icons">
+    <ul className="icons section" aria-label="Elsewhere">
       {contacts.map((c) => {
         const external = c.href.startsWith("http");
         return (

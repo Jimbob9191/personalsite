@@ -42,15 +42,13 @@ export default function Home() {
         ))}
       </ul>
 
-      <h2>Photos</h2>
-      <ul className="rows">
+      <ul className="rows section">
         <li>
-          <Link href="/photos">Film and travel</Link>
+          <Link href="/photos">Photos</Link>
           <span>→</span>
         </li>
       </ul>
 
-      <h2>Elsewhere</h2>
       <SocialIcons />
     </main>
   );

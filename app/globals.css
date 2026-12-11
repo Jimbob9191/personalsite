@@ -82,3 +82,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .icons a { display: block; color: #b8b8b8; transition: color 150ms ease; }
 .icons a:hover, .icons a:focus-visible { color: #6a6a6a; }
 .icons svg { display: block; }
+
+/* A block with no heading keeps the same gap as a headed section. */
+.section { margin-top: 28px; }
