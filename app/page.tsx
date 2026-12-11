@@ -30,9 +30,10 @@ export default function Home() {
 
       <h2>Projects</h2>
       <ul className="rows">
-        {/* No page yet. Add it to lib/case-studies.ts to give it one. */}
         <li>
-          <span>Design Parity</span>
+          <a href="https://www.designparity.app/" target="_blank" rel="noopener noreferrer">
+            Design Parity
+          </a>
           <span>2026</span>
         </li>
         {caseStudies.map((s) => (
