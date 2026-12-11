@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { Agentation } from "agentation";
+import AgentationDev from "@/components/AgentationDev";
 import { profile } from "@/lib/site";
 import "./globals.css";
+
+// Agentation re-renders on every scroll event, which makes scrolling sluggish.
+// Turn it on only when needed: npm run dev:annotate
+const showAgentation =
+  process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_AGENTATION === "1";
 
 export const metadata: Metadata = {
   title: { default: profile.name, template: `%s — ${profile.name}` },
@@ -14,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={GeistSans.variable}>
       <body>
         {children}
-        {process.env.NODE_ENV === "development" && <Agentation />}
+        {showAgentation && <AgentationDev />}
       </body>
     </html>
   );
