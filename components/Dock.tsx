@@ -35,6 +35,8 @@ export default function Dock() {
   const velocity = useRef(APPS.map(() => 0));
   const frame = useRef<number | null>(null);
   const enabled = useRef(false);
+  // Item geometry, measured once per hover. Transforms do not change offsetLeft, so it stays valid.
+  const geo = useRef<{ left: number; base: number; centers: number[] } | null>(null);
   const [bouncing, setBouncing] = useState<string | null>(null);
 
   // Magnify only with a fine pointer, wide screen and motion allowed.
@@ -49,11 +51,6 @@ export default function Dock() {
     update();
     mq.addEventListener("change", update);
 
-    // SVG displacement in backdrop-filter only renders in Chromium. Others keep the blur-only glass.
-    const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } }).userAgentData
-      ?.brands;
-    // Set on the DOM, not in state, so the server and client markup match.
-    if (brands?.some((b) => b.brand === "Chromium")) navRef.current?.setAttribute("data-refract", "");
 
     return () => mq.removeEventListener("change", update);
   }, []);
@@ -62,7 +59,8 @@ export default function Dock() {
     const list = listRef.current;
     const nav = navRef.current;
     if (!list || !nav) return;
-    const base = itemRefs.current[0]?.offsetWidth ?? 48;
+    const g = geo.current;
+    const base = g?.base ?? 48;
     const px = pointerX.current;
     let moving = false;
 
@@ -71,8 +69,8 @@ export default function Dock() {
     itemRefs.current.forEach((el, i) => {
       if (!el) return;
       let target = 1;
-      if (px !== null) {
-        const center = el.offsetLeft + el.offsetWidth / 2;
+      if (px !== null && g) {
+        const center = g.centers[i];
         const d = Math.abs(px - center);
         if (d < RADIUS) target = 1 + ((MAX_SCALE - 1) * (Math.cos((Math.PI * d) / RADIUS) + 1)) / 2;
       }
@@ -111,25 +109,27 @@ export default function Dock() {
 
   const onPointerMove = (e: React.PointerEvent<HTMLUListElement>) => {
     if (!enabled.current || e.pointerType !== "mouse" || !listRef.current) return;
-    pointerX.current = e.clientX - listRef.current.getBoundingClientRect().left;
+    if (!geo.current) {
+      const items = itemRefs.current;
+      geo.current = {
+        left: listRef.current.getBoundingClientRect().left,
+        base: items[0]?.offsetWidth ?? 48,
+        centers: items.map((el) => (el ? el.offsetLeft + el.offsetWidth / 2 : 0)),
+      };
+    }
+    pointerX.current = e.clientX - geo.current.left;
     kick();
   };
 
   const onPointerLeave = () => {
+    geo.current = null;
     if (pointerX.current === null) return;
     pointerX.current = null;
     kick();
   };
 
   return (
-    <nav ref={navRef} aria-label="Dock" className={styles.dock} >
-      <svg className={styles.defs} aria-hidden="true" focusable="false">
-        <filter id="dock-refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="7" result="noise" />
-          <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
-          <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
+    <nav ref={navRef} aria-label="Dock" className={styles.dock}>
       <div className={styles.glass} aria-hidden="true" />
       <ul ref={listRef} className={styles.list} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
         {APPS.map(({ href, label, Icon }, i) => {

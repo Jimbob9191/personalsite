@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { Block } from "@/lib/case-studies";
+import { imageSize } from "@/lib/image-sizes";
 import styles from "./CaseStudyBlocks.module.css";
 
 /** Splits a paragraph into text runs and "- " bullet lists. */
@@ -88,8 +90,7 @@ export default function CaseStudyBlocks({ blocks }: { blocks: Block[] }) {
               <div className={styles.carousel} tabIndex={0} aria-label={block.caption ?? "Image carousel"}>
                 {block.images.map((img, j) => (
                   <div key={img.src} className={styles.slide}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+                    <Image src={img.src} alt={img.alt} fill sizes="(max-width: 800px) 80vw, 640px" />
                     <span className={`label ${styles.count}`}>
                       {pad(j + 1)}/{pad(block.images.length)}
                     </span>
@@ -108,8 +109,7 @@ export default function CaseStudyBlocks({ blocks }: { blocks: Block[] }) {
         return (
           <figure key={i} className={styles.figure}>
             <div className={styles.frame}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
+              <Image src={block.src} alt={block.alt} {...imageSize(block.src)} sizes="(max-width: 1024px) 100vw, 960px" />
             </div>
             <figcaption className={styles.caption}>
               <span className="label">Fig. {pad(n)}</span>

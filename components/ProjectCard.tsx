@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./ProjectCard.module.css";
 
@@ -33,8 +34,7 @@ export default function ProjectCard({ href, title, meta, cover, external, aspect
           (isVideo(cover) ? (
             <video className={styles.asset} src={cover} muted autoPlay loop playsInline preload="metadata" aria-hidden="true" />
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className={styles.asset} src={cover} alt="" loading="lazy" decoding="async" />
+            <Image className={styles.asset} src={cover} alt="" fill sizes="(max-width: 640px) 100vw, 480px" />
           ))}
         <span className={styles.arrow}>
           <Arrow />

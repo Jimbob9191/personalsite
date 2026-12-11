@@ -16,13 +16,6 @@
   max-width: calc(100vw - 16px);
 }
 
-.defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
 
 /* ---------- Glass ---------- */
 
@@ -53,10 +46,6 @@
     0 12px 32px -10px rgba(20, 30, 50, 0.22);
 }
 
-/* Chromium: real refraction of whatever scrolls behind the pill. */
-.dock[data-refract] .glass {
-  backdrop-filter: url(#dock-refract) blur(10px) saturate(185%) brightness(1.04);
-}
 
 /* Top-edge sheen. */
 .glass::before {
