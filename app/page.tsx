@@ -40,6 +40,7 @@ export default function Home() {
       <ul className="rows">
         <li>
           <Link href="/photos">Film and travel</Link>
+          <span>→</span>
         </li>
       </ul>
 
