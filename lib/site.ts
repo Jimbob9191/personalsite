@@ -52,7 +52,13 @@ export const contacts = [
   { label: "Dribbble", href: "https://dribbble.com/jamesmolyneuxbirch", display: "dribbble/jamesmolyneuxbirch" },
 ];
 
-export const photos = [9, 10, 11, 13, 14, 12, 15, 17, 1, 2, 3, 4, 5, 7, 8].map((n) => ({
+/** Social profiles, shown on /links (the Safari page in the dock). */
+export const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jamesmolyneuxbirch/", display: "in/jamesmolyneuxbirch" },
+  { label: "Dribbble", href: "https://dribbble.com/jamesmolyneuxbirch", display: "dribbble.com/jamesmolyneuxbirch" },
+];
+
+export const photos = [9, 10, 11, 13, 14, 12, 15, 17, 1, 2, 3, 4, 5, 6, 7, 8, 16, 18].map((n) => ({
   src: `/images/carousel/${n}.jpg`,
   name: `IMG_${String(n).padStart(4, "0")}.JPG`,
 }));
