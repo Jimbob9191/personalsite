@@ -212,7 +212,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Redesigning A Payment Portal",
     tags: ["UX Research", "Fintech", "Payments"],
     summary: "Rethinking a payment portal to reduce friction and increase successful transaction rates.",
-    year: "2020",
+    year: "2021",
     blocks: [
       {
         type: "text",
@@ -293,7 +293,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Redesigning A Client Management Portal",
     tags: ["Product Design", "B2B", "SaaS"],
     summary: "A ground-up redesign of a client management portal to improve usability and workflow efficiency.",
-    year: "2019",
+    year: "2020",
     blocks: [
       {
         type: "text",
