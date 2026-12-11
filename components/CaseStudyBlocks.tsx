@@ -1,7 +1,6 @@
+import Image from "next/image";
 import type { Block } from "@/lib/case-studies";
-import Lightbox from "@/components/Lightbox";
-import Strip from "@/components/Strip";
-import { Item } from "@/components/Receipt";
+import { imageSize } from "@/lib/image-sizes";
 
 /** Splits a paragraph into text runs and "- " bullet lists. */
 function Paragraph({ text }: { text: string }) {
@@ -17,7 +16,7 @@ function Paragraph({ text }: { text: string }) {
   const flushBullets = () => {
     if (bullets.length)
       out.push(
-        <ul key={out.length} className="bullets">
+        <ul key={out.length}>
           {bullets.map((b, i) => (
             <li key={i}>{b}</li>
           ))}
@@ -41,62 +40,46 @@ function Paragraph({ text }: { text: string }) {
 }
 
 export default function CaseStudyBlocks({ blocks }: { blocks: Block[] }) {
-  let section = 0;
-
   return (
-    <div className="blocks">
+    <>
       {blocks.map((block, i) => {
-        if (block.type === "text" || block.type === "metrics") {
-          const heading = block.title ? (
-            <h2 className="block-heading">
-              <span className="muted">{String(++section).padStart(2, "0")}</span> {block.title}
-            </h2>
-          ) : null;
-
-          if (block.type === "metrics") {
-            return (
-              <section key={i} className="block">
-                {heading}
-                <div className="items">
-                  {block.items.map((m) => (
-                    <Item key={m.label} label={m.label} value={m.value} />
-                  ))}
-                </div>
-              </section>
-            );
-          }
-
+        if (block.type === "text") {
           return (
-            <section key={i} className="block prose">
-              {heading}
-              {block.paragraphs.map((p, j) => (
-                <Paragraph key={j} text={p} />
+            <section key={i}>
+              {block.title && <h2>{block.title}</h2>}
+              {block.paragraphs.map((t, j) => (
+                <Paragraph key={j} text={t} />
               ))}
             </section>
           );
         }
 
-        if (block.type === "carousel") {
+        if (block.type === "metrics") {
           return (
-            <div key={i} className="block">
-              <Strip images={block.images} caption={block.caption} />
-            </div>
+            <section key={i}>
+              {block.title && <h2>{block.title}</h2>}
+              <dl className="metrics">
+                {block.items.map((m) => (
+                  <div key={m.label}>
+                    <dd>{m.value}</dd>
+                    <dt>{m.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </section>
           );
         }
 
+        const images = block.type === "carousel" ? block.images : [{ src: block.src, alt: block.alt }];
         return (
-          <figure key={i} className="block frame">
-            <Lightbox src={block.src} alt={block.alt}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={block.src} alt={block.alt} loading="lazy" />
-            </Lightbox>
-            <figcaption>
-              <span>FIG.{String(i + 1).padStart(2, "0")}</span>
-              <span>{block.caption ?? block.alt}</span>
-            </figcaption>
+          <figure key={i}>
+            {images.map((img) => (
+              <Image key={img.src} src={img.src} alt={img.alt} {...imageSize(img.src)} sizes="(max-width: 608px) 100vw, 560px" />
+            ))}
+            {block.caption && <figcaption>{block.caption}</figcaption>}
           </figure>
         );
       })}
-    </div>
+    </>
   );
 }

@@ -1,5 +1,3 @@
-import { caseStudies, type CaseStudy } from "@/lib/case-studies";
-
 export const profile = {
   name: "James Molyneux-Birch",
   initials: "JMB",
@@ -17,18 +15,11 @@ export const experience = [
       "Designing patient and client-facing products from zero to one, leading design on key products across rapid iteration cycles, prototyping web tools and interfaces, design system work and brand development.",
   },
   {
-    period: "2024 – 2025",
-    company: "Pavers Shoes",
-    role: "UX/UI Developer",
-    description:
-      "Built React-based design system and component library in Storybook, championed WCAG accessibility compliance, and delivered digital rebrand in two weeks. Redesigned unified design systems for multiple brands and partnered with developers to implement user-friendly Sanity CMS.",
-  },
-  {
-    period: "2020 – 2024",
+    period: "2020 – 2025",
     company: "Pavers Shoes",
     role: "UX/UI Designer",
     description:
-      "Created wireframes, prototypes and user flows incorporating user personas and journey mapping. Designed page section library for Jones Bootmaker site enabling faster content creation, and designed and executed A/B and multivariate tests for CRO initiatives.",
+      "Created wireframes, prototypes and user flows incorporating user personas and journey mapping. Designed page section library for Jones Bootmaker site enabling faster content creation, and designed and executed A/B and multivariate tests for CRO initiatives. Built React-based design system and component library in Storybook, championed WCAG accessibility compliance, and delivered digital rebrand in two weeks. Redesigned unified design systems for multiple brands and partnered with developers to implement user-friendly Sanity CMS.",
   },
   {
     period: "2020 – 2022",
@@ -52,26 +43,7 @@ export const contacts = [
   { label: "Dribbble", href: "https://dribbble.com/jamesmolyneuxbirch", display: "dribbble/jamesmolyneuxbirch" },
 ];
 
-export const photos = [9, 10, 11, 13, 14, 12, 15, 17, 1, 2, 3, 4, 5, 7, 8].map((n) => ({
+export const photos = [9, 10, 11, 13, 14, 12, 15, 17, 1, 2, 3, 4, 5, 6, 7, 8, 16, 18].map((n) => ({
   src: `/images/carousel/${n}.jpg`,
   name: `IMG_${String(n).padStart(4, "0")}.JPG`,
 }));
-
-/** First image in a case study, used as the hover preview and the cover. */
-export function coverOf(study: CaseStudy): string | undefined {
-  for (const b of study.blocks) {
-    if (b.type === "image") return b.src;
-    if (b.type === "carousel" && b.images[0]) return b.images[0].src;
-  }
-}
-
-export function workItems() {
-  return caseStudies.map((s, i) => ({
-    no: String(i + 1).padStart(2, "0"),
-    slug: s.slug,
-    title: s.title,
-    year: s.year,
-    type: s.tags[1] ?? s.tags[0],
-    cover: coverOf(s),
-  }));
-}

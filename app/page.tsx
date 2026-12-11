@@ -1,66 +1,79 @@
 import Link from "next/link";
-import { Item, Receipt, Rule, Section, Barcode } from "@/components/Receipt";
-import WorkIndex from "@/components/WorkIndex";
-import Strip from "@/components/Strip";
-import { contacts, photos, profile, workItems } from "@/lib/site";
+import Marks from "@/components/Marks";
+import Pins from "@/components/Pins";
+import PhotoStack from "@/components/PhotoStack";
+import SocialIcons from "@/components/SocialIcons";
+import RoleTyper from "@/components/RoleTyper";
+import LeedsTime from "@/components/LeedsTime";
+import { caseStudies } from "@/lib/case-studies";
+import { experience, profile } from "@/lib/site";
 
 export default function Home() {
-  const work = workItems();
-
   return (
-    <Receipt>
-      <Rule variant="stars" />
-      <p className="eyebrow center">Portfolio — Receipt No. 0001</p>
-      <h1 className="display display-name center">{profile.name}</h1>
-      <p className="center muted upper">{profile.role}</p>
-      <Rule />
-
-      <div className="items">
-        <Item
-          label="Now"
-          value={
-            <a href={profile.current.href} target="_blank" rel="noopener noreferrer">
-              {profile.current.name} ↗
-            </a>
-          }
-        />
-        <Item label="Experience" value={profile.experience} />
-        <Item label="Sectors" value="Fintech / Health / Ecom" />
+    <main>
+      <div className="title-row" data-anchor="name">
+        <h1>{profile.name}</h1>
+        <LeedsTime />
+        <Pins anchor="name" />
       </div>
-      <Rule />
+      <div data-anchor="role">
+        <RoleTyper />
+        <Pins anchor="role" />
+      </div>
+      <hr />
 
-      <p className="lead">
-        I design digital products that earn trust: interfaces that get out of the way and let
-        people do what they came to do.
-      </p>
-      <Rule />
+      <h2 data-anchor="experience">
+        Experience
+        <Pins anchor="experience" />
+      </h2>
+      <ul className="rows">
+        {experience.map((e, i) => (
+          <li key={`${e.company}-${e.role}`} data-anchor={`exp-${i}`}>
+            <span>
+              {e.company}, {e.role}
+            </span>
+            <span>{e.period}</span>
+            <Pins anchor={`exp-${i}`} />
+          </li>
+        ))}
+      </ul>
 
-      <Section label="Selected work">
-        <WorkIndex rows={work} />
-        <Rule />
-        <Item label={<strong>Total items</strong>} value={<strong>{String(work.length).padStart(2, "0")}</strong>} />
-      </Section>
-      <Rule />
+      <h2 data-anchor="projects">
+        Projects
+        <Pins anchor="projects" />
+      </h2>
+      <ul className="rows">
+        <li data-anchor="design-parity">
+          <a href="https://www.designparity.app/" target="_blank" rel="noopener noreferrer">
+            Design Parity
+          </a>
+          <span>2026</span>
+          <Pins anchor="design-parity" />
+        </li>
+        {caseStudies.map((s) => (
+          <li key={s.slug} data-anchor={`project-${s.slug}`}>
+            <Link href={`/work/${s.slug}`}>{s.title}</Link>
+            <span>{s.year}</span>
+            <Pins anchor={`project-${s.slug}`} />
+          </li>
+        ))}
+      </ul>
 
-      <Section label="Film / Photos">
-        <Strip images={photos.map((p) => ({ ...p, alt: "Photograph by James" }))} caption="Roll 01" tall />
-      </Section>
-      <Rule />
+      <ul className="rows section">
+        <li data-anchor="photos">
+          <Link href="/photos" className="photos-link">
+            My photos
+            <PhotoStack />
+          </Link>
+          <Pins anchor="photos" />
+        </li>
+      </ul>
 
-      <Section label="Contact">
-        <div className="items">
-          {contacts.map((c) => (
-            <Item key={c.label} label={c.label} value={<a href={c.href}>{c.display}</a>} />
-          ))}
-        </div>
-      </Section>
-      <Rule variant="double" />
-
-      <p className="center upper">Thank you for visiting</p>
-      <p className="center muted small">
-        <Link href="/about">More about me →</Link>
-      </p>
-      <Barcode value="JMB-2026-0001" />
-    </Receipt>
+      <div data-anchor="icons">
+        <SocialIcons />
+        <Pins anchor="icons" />
+      </div>
+      <Marks />
+    </main>
   );
 }

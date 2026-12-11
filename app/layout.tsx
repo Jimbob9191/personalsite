@@ -1,35 +1,26 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { GeistPixelSquare } from "geist/font/pixel";
-import Header from "@/components/Header";
-import StatusBar from "@/components/StatusBar";
+import AgentationDev from "@/components/AgentationDev";
 import { profile } from "@/lib/site";
 import "./globals.css";
+
+// Agentation re-renders on every scroll event, which makes scrolling sluggish.
+// Turn it on only when needed: npm run dev:annotate
+const showAgentation =
+  process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_AGENTATION === "1";
 
 export const metadata: Metadata = {
   title: { default: profile.name, template: `%s — ${profile.name}` },
   description: `${profile.role}. Currently at ${profile.current.name}.`,
 };
 
-// Runs before paint so the saved theme never flashes. Dark is the default.
-const themeScript = `try{var q=new URLSearchParams(location.search).get("theme");var t=q||localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${GeistMono.variable} ${GeistPixelSquare.variable}`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
-        <a href="#main" className="skip">Skip to content</a>
-        <Header />
         {children}
-        <StatusBar />
+        {showAgentation && <AgentationDev />}
       </body>
     </html>
   );
