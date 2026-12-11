@@ -72,7 +72,7 @@ export default function LeedsTime() {
       {time && (
         <>
           {phase === "day" ? <Sun /> : <Moon />}
-          Leeds, UK {time}
+          Leeds, UK – {time}
         </>
       )}
     </span>

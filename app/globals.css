@@ -6,6 +6,7 @@
   --muted: #8a8a8a;
   --line: #ededed;
   --sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
   --w: 560px;
   color-scheme: light;
 }
@@ -39,6 +40,8 @@ h1, h2, h3 { font-size: 1rem; font-weight: 500; margin: 0; }
 h2 { color: var(--muted); font-weight: 400; margin: 28px 0 6px; }
 p { margin: 0 0 16px; }
 
+/* Grey detail text (dates, clock, meta) is set in Geist Mono. */
+.muted, .rows li > :last-child { font-family: var(--mono); font-size: 12.5px; }
 .muted { color: var(--muted); }
 hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
