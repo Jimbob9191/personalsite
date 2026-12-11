@@ -41,14 +41,14 @@ h2 { color: var(--muted); font-weight: 400; margin: 28px 0 6px; }
 p { margin: 0 0 16px; }
 
 /* Grey detail text (dates, clock, meta) is set in Geist Mono. */
-.muted, .rows li > :last-child { font-family: var(--mono); font-size: 12.5px; }
+.muted, .rows li > :nth-child(2):not(.pin) { font-family: var(--mono); font-size: 12.5px; }
 .muted { color: var(--muted); }
 hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
 /* Lists of rows: name on the left, detail on the right. */
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows li { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
-.rows li > :last-child { color: var(--muted); white-space: nowrap; }
+.rows li > :nth-child(2):not(.pin) { color: var(--muted); white-space: nowrap; }
 .rows .sub { padding-left: 16px; }
 
 /* Long-form pages: projects. */
@@ -108,14 +108,14 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .rows li > .photos-link:hover { color: var(--muted); }
 .icons.section { margin-top: 14px; }
 
-/* Hand-drawn marks (components/Marks.tsx). They are drawn against the desktop column,
-   so they hide on screens too narrow to hold it, where the text wraps differently. */
+/* Hand-drawn marks. Each is pinned inside the element it was drawn on (components/Pins.tsx),
+   so it follows the text at any screen width. Highlighter ink sits behind the text. */
 main { position: relative; isolation: isolate; }
+[data-anchor] { position: relative; }
+.pin { position: absolute; pointer-events: none; line-height: 0; }
+.pin svg { display: block; overflow: visible; }
+.pin-under { z-index: -1; }
+.pin-over { z-index: 1; }
 .marks { position: absolute; inset: 0; pointer-events: none; }
-.marks-under { z-index: -1; }
-.marks-over { z-index: 1; }
-.marks > svg { position: absolute; top: 0; left: 0; }
-@media (max-width: 639px) { .marks:not(.marks-editing) { display: none; } }
-/* While drawing, the surface sits on top; multiply lets the text show through the ink as it will on the site. */
 .marks-editing { pointer-events: auto; z-index: 1; mix-blend-mode: multiply; }
 .marks-status { position: fixed; left: 16px; top: 16px; margin: 0; padding: 4px 8px; border-radius: 6px; background: #111; color: #fff; font-family: var(--mono); font-size: 11px; z-index: 10; }
