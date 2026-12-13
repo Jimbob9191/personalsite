@@ -39,10 +39,11 @@ main {
 
 h1, h2, h3 { font-size: 1rem; font-weight: 500; margin: 0; }
 /* Titles and section headings are set in Instrument Serif (a single 400 weight). */
-h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
-h1 { font-size: 40px; }
-h2 { color: var(--muted); font-size: 22px; font-style: italic; letter-spacing: 0; margin: 32px 0 8px; }
-@media (max-width: 480px) { h1 { font-size: 34px; } }
+/* Sizes stay close to the 14px body; line-heights keep the original ~22px row rhythm. */
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: 0; }
+h1 { font-size: 20px; line-height: 1.1; }
+h2 { color: var(--muted); font-size: 16px; font-style: italic; line-height: 1.35; margin: 28px 0 6px; }
+@media (max-width: 480px) { h1 { font-size: 18px; line-height: 1.2; } }
 p { margin: 0 0 16px; }
 
 /* Grey detail text (dates, clock, meta) is set in Geist Mono. */
@@ -57,10 +58,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .rows .sub { padding-left: 16px; }
 
 /* Long-form pages: projects. */
-.back { display: inline-block; color: var(--muted); margin-bottom: 40px; }
-.back + h1 { margin-bottom: 6px; }
+.back { display: inline-block; color: var(--muted); margin-bottom: 48px; }
 .back:hover { color: var(--ink); }
-.prose h2 { color: var(--ink); font-size: 26px; font-style: normal; letter-spacing: -0.005em; margin: 40px 0 12px; }
+.prose h2 { color: var(--ink); font-size: 18px; font-style: normal; line-height: 1.2; margin: 40px 0 12px; }
 .prose ul { list-style: disc; margin: 0 0 16px; padding-left: 20px; }
 .prose li { margin-bottom: 6px; }
 .prose figure { margin: 32px 0; }
@@ -74,7 +74,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .photos img { border-radius: 8px; width: 100%; }
 .prose figure img + img { margin-top: 12px; }
 
-.title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 16px; row-gap: 4px; margin-bottom: 4px; }
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .title-row > span { font-variant-numeric: tabular-nums; }
 .clock { display: inline-flex; align-items: center; gap: 6px; }
 
