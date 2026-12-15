@@ -30,6 +30,16 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "text",
+        paragraphs: [],
+        links: [
+          {
+            label: "Get YAPBOX on Figma Community",
+            href: "https://www.figma.com/community/plugin/1714792786648633391",
+          },
+        ],
+      },
+      {
+        type: "text",
         title: "Background",
         paragraphs: [
           "AI agents can now edit Figma files directly, but they need to know exactly which layer you mean. Describing \"the second button in the pricing card\" in a chat window is slow and easy to get wrong.",
