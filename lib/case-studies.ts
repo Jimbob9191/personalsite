@@ -1,5 +1,7 @@
+import { supportEmail } from "@/lib/site";
+
 export type Block =
-  | { type: "text"; title?: string; paragraphs: string[] }
+  | { type: "text"; id?: string; title?: string; paragraphs: string[]; links?: { label: string; href: string }[] }
   | { type: "metrics"; title?: string; items: { label: string; value: string }[] }
   | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "carousel"; images: { src: string; alt: string }[]; caption?: string };
@@ -14,6 +16,82 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "yapbox",
+    title: "YAPBOX",
+    tags: ["Product Design", "Figma Plugin", "AI Tools"],
+    summary: "A Figma plugin for leaving notes on a design and letting an AI agent make the changes.",
+    year: "2026",
+    blocks: [
+      {
+        type: "image",
+        src: "/images/yapbox/banner.png",
+        alt: "YAPBOX logo, a white box above the name in pixel letters",
+      },
+      {
+        type: "text",
+        title: "Background",
+        paragraphs: [
+          "AI agents can now edit Figma files directly, but they need to know exactly which layer you mean. Describing \"the second button in the pricing card\" in a chat window is slow and easy to get wrong.",
+          "YAPBOX puts the note on the layer instead. You select something, type what should change and press Enter. The plugin records the layer, so the agent knows where to work.",
+        ],
+      },
+      {
+        type: "text",
+        title: "Two ways to use it",
+        paragraphs: [
+          "- Copy: collect your notes, copy them all at once and paste them into any agent that can edit Figma.\n- Flow: each note goes straight to Claude Code when you press Enter. Each one shows whether it's queued, being worked on or waiting for an answer, and you can reply to Claude's questions without leaving Figma.",
+        ],
+      },
+      {
+        type: "image",
+        src: "/images/yapbox/modes.png",
+        alt: "The YAPBOX panel with notes ready to copy, and in Flow with a question from Claude",
+        caption: "Copy on the left, Flow on the right.",
+      },
+      {
+        type: "text",
+        title: "Making setup simple",
+        paragraphs: [
+          "Flow needs a small helper on your computer to pass notes from Figma to Claude Code. In the first version you had to add it by hand, find a pairing code and paste that code back into the plugin.",
+          "Now the plugin makes the code itself and puts it inside a single command. You copy it, paste it into Terminal and the rest is set up for you. The instructions change as you go, so you only see the step you're on.",
+        ],
+      },
+      {
+        type: "image",
+        src: "/images/yapbox/onboarding.png",
+        alt: "The YAPBOX instructions on first open, and the steps to connect Claude Code",
+        caption: "The first open on the left, connecting Flow on the right.",
+      },
+      {
+        type: "text",
+        title: "Keeping edits in the right file",
+        paragraphs: [
+          "A duplicated Figma file keeps the link saved in the original, so an agent could have changed the wrong file. YAPBOX checks the file name against the one saved with the link. If they don't match, it stops using the link until you confirm it or paste a new one.",
+        ],
+      },
+      {
+        type: "text",
+        id: "support",
+        title: "Support",
+        paragraphs: ["Found a problem or have a question? Send me an email."],
+        links: [{ label: supportEmail, href: `mailto:${supportEmail}` }],
+      },
+      {
+        type: "text",
+        id: "privacy",
+        title: "Privacy policy",
+        paragraphs: [
+          "Last updated 15 December 2026.",
+          "YAPBOX is made by James Molyneux-Birch. It has no server, account or analytics, and I don't receive your notes or designs.",
+          "What it saves, and where:\n\n- In your Figma file: your notes and their status, the IDs of the layers and pages they're on, page names, the file link you paste in and the file name. Anyone who opens YAPBOX in that file can see the notes.\n- In Figma on your computer: your settings and a random pairing code.\n- On your computer, if you use Flow: the helper and the same pairing code, in a folder called .config/figma-annotate.",
+          "What it shares:\n\n- Copy puts your notes on your clipboard, along with the file name, file link and details of the layers they're about. You choose where to paste them.\n- Flow sends the same information to the helper on your computer, which passes it to Claude Code. Claude Code sends it to Anthropic and uses Figma's MCP server to read and change your file. Your own agreements with Anthropic and Figma cover what they do with it.\n- The setup command downloads the helper from npm, which can see that download.",
+          "To delete your data, use Clear all in the plugin to remove the notes from a file. To remove the helper, delete the .config/figma-annotate folder from your home folder and remove the annotate server from Claude Code. Anything already sent to Anthropic or another agent has to be deleted there.",
+          "If this policy changes, I'll update this page and the date above. For questions, use the support email.",
+        ],
+      },
+    ],
+  },
   {
     slug: "ecommerce-white-label",
     title: "Ecommerce White Label",

@@ -45,10 +45,15 @@ export default function CaseStudyBlocks({ blocks }: { blocks: Block[] }) {
       {blocks.map((block, i) => {
         if (block.type === "text") {
           return (
-            <section key={i}>
+            <section key={i} id={block.id}>
               {block.title && <h2>{block.title}</h2>}
               {block.paragraphs.map((t, j) => (
                 <Paragraph key={j} text={t} />
+              ))}
+              {block.links?.map((l) => (
+                <p key={l.href}>
+                  <a href={l.href}>{l.label}</a>
+                </p>
               ))}
             </section>
           );

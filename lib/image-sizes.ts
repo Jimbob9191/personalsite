@@ -59,6 +59,9 @@ const sizes: Record<string, [number, number]> = {
   "/images/payment-portal/theprocess1.png": [1588, 1192],
   "/images/payment-portal/theprocess2.png": [1588, 1191],
   "/images/payment-portal/theprocess3.png": [1588, 1190],
+  "/images/yapbox/banner.png": [1920, 1080],
+  "/images/yapbox/modes.png": [1680, 1320],
+  "/images/yapbox/onboarding.png": [1680, 1320],
 };
 
 /** Pixel size of an image in public/. Falls back to 4:3 for unknown files. */

@@ -43,6 +43,9 @@ export const contacts = [
   { label: "Dribbble", href: "https://dribbble.com/jamesmolyneuxbirch", display: "dribbble/jamesmolyneuxbirch" },
 ];
 
+/** Public support address for YAPBOX. */
+export const supportEmail = "support@jamesmb.xyz";
+
 export const photos = [9, 10, 11, 13, 14, 12, 15, 17, 1, 2, 3, 4, 5, 6, 7, 8, 16, 18].map((n) => ({
   src: `/images/carousel/${n}.jpg`,
   name: `IMG_${String(n).padStart(4, "0")}.JPG`,
