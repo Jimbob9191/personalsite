@@ -101,6 +101,22 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .theme-toggle:hover { color: var(--ink); }
 /* The word names the theme it switches to. */
 :root:not([data-theme="light"]) .when-light, [data-theme="light"] .when-dark { display: none; }
+/* Switching theme: the new theme is revealed by a circle growing from the toggle (lib/theme.ts
+   animates the clip-path). The old view stays put underneath instead of crossfading. */
+:root[data-theme-reveal]::view-transition-old(root),
+:root[data-theme-reveal]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Set for an instant while the theme changes under a reveal or with reduced motion. */
+.theme-instant, .theme-instant *, .theme-instant *::before, .theme-instant *::after { transition: none !important; }
+/* Without View Transitions, colours crossfade. The class is only present during the switch. */
+.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease,
+    fill 200ms ease, stroke 200ms ease, box-shadow 200ms ease !important;
+}
+/* Links that only inherit their colour follow their parent. Transitioning it on them as well
+   makes them trail behind the text around them. */
+.theme-fade a:not(.back, .photos-link, .icons a) {
+  transition-property: background-color, border-color, fill, stroke, box-shadow !important;
+}
 
 .title-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .title-row > span { font-variant-numeric: tabular-nums; }

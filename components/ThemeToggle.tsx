@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getTheme, setTheme, subscribeTheme } from "@/lib/theme";
+import { getTheme, subscribeTheme, toggleTheme } from "@/lib/theme";
 
 /**
  * Quiet text button that switches between dark and light. The visible word comes from CSS
@@ -16,7 +16,7 @@ export default function ThemeToggle() {
       type="button"
       className="theme-toggle"
       aria-label={theme ? `Switch to ${next} mode` : "Switch between dark and light mode"}
-      onClick={() => setTheme(getTheme() === "light" ? "dark" : "light")}
+      onClick={(e) => toggleTheme(e.currentTarget)}
     >
       <span className="when-dark">Light mode</span>
       <span className="when-light">Dark mode</span>
