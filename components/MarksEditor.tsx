@@ -1,8 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { DrawHandle, Stroke } from "drawesome";
+import { getTheme, subscribeTheme } from "@/lib/theme";
 
 const Draw = dynamic(() => import("@/components/DrawWithStyles").then((m) => m.Draw), { ssr: false });
 
@@ -85,6 +86,7 @@ export default function MarksEditor() {
   // What is on disk. Saves that would not change it are skipped, so opening the page never overwrites marks.
   const lastSaved = useRef<string | null>(null);
   const [status, setStatus] = useState("Drawing mode: changes save on their own");
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "dark" as const);
 
   // Load saved strokes from the API, not an import, so saving does not hot-reload the page mid-drawing.
   useEffect(() => {
@@ -139,7 +141,7 @@ export default function MarksEditor() {
         onChange={save}
         tools={["highlighter", "marker", "pencil", "fineliner", "pen"]}
         placement="bottom"
-        theme="dark"
+        theme={theme}
       />}
       <p className="marks-status">{status}</p>
     </div>
