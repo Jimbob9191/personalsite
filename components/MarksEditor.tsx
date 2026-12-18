@@ -139,7 +139,7 @@ export default function MarksEditor() {
         onChange={save}
         tools={["highlighter", "marker", "pencil", "fineliner", "pen"]}
         placement="bottom"
-        theme="light"
+        theme="dark"
       />}
       <p className="marks-status">{status}</p>
     </div>
